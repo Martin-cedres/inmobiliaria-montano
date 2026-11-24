@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
-import { revalidatePath, revalidateTag } from 'next/cache';
 import { updatePropertyStatus, deletePropertyById, getAllProperties, getPropertyById, saveProperty } from '@/lib/propertiesStore';
+import { revalidatePropertyCatalog } from '@/lib/cacheRevalidation';
 import { PropertyStatus } from '@/types/property';
 
 export const dynamic = 'force-dynamic';
@@ -153,24 +153,12 @@ export async function PUT(
     const saved = await saveProperty(updatedProperty);
 
     // Invalidación On-Demand de Edge Data Cache y Rutas Estáticas
-    revalidateTag('properties', { expire: 0 });
-    revalidatePath('/');
-    revalidatePath('/admin');
-    revalidatePath('/sitemap.xml');
-    revalidatePath('/google-catalog.xml');
-    revalidatePath('/api/feeds/google-catalog.xml');
-    revalidatePath('/api/feeds/google-catalog.json');
+    revalidatePropertyCatalog([saved.slug, existing.slug]);
     if (saved.slug) {
-      revalidateTag(`property-${saved.slug}`, { expire: 0 });
-      revalidatePath(`/propiedad/${saved.slug}`);
       const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.inmobiliariamontano.uy';
       import('@/lib/googleIndexing').then(({ notifySearchEngines }) => {
         notifySearchEngines(`${baseUrl}/propiedad/${saved.slug}`, 'URL_UPDATED').catch(() => null);
       });
-    }
-    if (existing.slug && existing.slug !== saved.slug) {
-      revalidateTag(`property-${existing.slug}`, { expire: 0 });
-      revalidatePath(`/propiedad/${existing.slug}`);
     }
 
     return NextResponse.json({
@@ -212,16 +200,8 @@ export async function PATCH(
     }
 
     // Invalidación On-Demand de Edge Data Cache y Rutas Estáticas
-    revalidateTag('properties', { expire: 0 });
-    revalidatePath('/');
-    revalidatePath('/admin');
-    revalidatePath('/sitemap.xml');
-    revalidatePath('/google-catalog.xml');
-    revalidatePath('/api/feeds/google-catalog.xml');
-    revalidatePath('/api/feeds/google-catalog.json');
+    revalidatePropertyCatalog([updated.slug, ...(updated.previousSlugs || [])]);
     if (updated.slug) {
-      revalidateTag(`property-${updated.slug}`, { expire: 0 });
-      revalidatePath(`/propiedad/${updated.slug}`);
       const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.inmobiliariamontano.uy';
       const notificationType = status === 'retirada' || status === 'inactiva' ? 'URL_DELETED' : 'URL_UPDATED';
       import('@/lib/googleIndexing').then(({ notifySearchEngines }) => {
@@ -255,16 +235,11 @@ export async function DELETE(
     await deletePropertyById(id);
 
     // Invalidación On-Demand de Edge Data Cache y Rutas Estáticas
-    revalidateTag('properties', { expire: 0 });
-    revalidatePath('/');
-    revalidatePath('/admin');
-    revalidatePath('/sitemap.xml');
-    revalidatePath('/google-catalog.xml');
-    revalidatePath('/api/feeds/google-catalog.xml');
-    revalidatePath('/api/feeds/google-catalog.json');
+    revalidatePropertyCatalog([
+      targetProp?.slug,
+      ...(targetProp?.previousSlugs || []),
+    ]);
     if (targetProp?.slug) {
-      revalidateTag(`property-${targetProp.slug}`, { expire: 0 });
-      revalidatePath(`/propiedad/${targetProp.slug}`);
       const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.inmobiliariamontano.uy';
       import('@/lib/googleIndexing').then(({ notifySearchEngines }) => {
         notifySearchEngines(`${baseUrl}/propiedad/${targetProp.slug}`, 'URL_DELETED').catch(() => null);

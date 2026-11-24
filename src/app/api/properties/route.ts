@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
-import { revalidatePath, revalidateTag } from 'next/cache';
 import { getAllProperties, saveProperty } from '@/lib/propertiesStore';
+import { revalidatePropertyCatalog } from '@/lib/cacheRevalidation';
 import { generatePropertySlug } from '@/utils/seo';
 import { Property } from '@/types/property';
 
@@ -160,16 +160,8 @@ export async function POST(request: Request) {
     const saved = await saveProperty(newProperty);
 
     // Invalidación On-Demand de Edge Data Cache y Rutas Estáticas
-    revalidateTag('properties', { expire: 0 });
-    revalidatePath('/');
-    revalidatePath('/admin');
-    revalidatePath('/sitemap.xml');
-    revalidatePath('/google-catalog.xml');
-    revalidatePath('/api/feeds/google-catalog.xml');
-    revalidatePath('/api/feeds/google-catalog.json');
+    revalidatePropertyCatalog([saved.slug]);
     if (saved.slug) {
-      revalidateTag(`property-${saved.slug}`, { expire: 0 });
-      revalidatePath(`/propiedad/${saved.slug}`);
       const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.inmobiliariamontano.uy';
       import('@/lib/googleIndexing').then(({ notifySearchEngines }) => {
         notifySearchEngines(`${baseUrl}/propiedad/${saved.slug}`, 'URL_UPDATED').catch(() => null);

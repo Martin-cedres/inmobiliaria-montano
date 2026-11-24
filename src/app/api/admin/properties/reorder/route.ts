@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
-import { revalidatePath, revalidateTag } from 'next/cache';
 import { reorderProperties, resetPropertiesOrder } from '@/lib/propertiesStore';
+import { revalidatePropertyCatalog } from '@/lib/cacheRevalidation';
 
 export const dynamic = 'force-dynamic';
 
@@ -10,10 +10,7 @@ export async function POST(request: Request) {
 
     if (body.reset) {
       await resetPropertiesOrder();
-      revalidateTag('properties', { expire: 0 });
-      revalidatePath('/');
-      revalidatePath('/admin');
-      revalidatePath('/propiedades-san-jose');
+      revalidatePropertyCatalog();
 
       return NextResponse.json({
         success: true,
@@ -29,10 +26,7 @@ export async function POST(request: Request) {
     }
 
     await reorderProperties(body.orderedIds);
-    revalidateTag('properties', { expire: 0 });
-    revalidatePath('/');
-    revalidatePath('/admin');
-    revalidatePath('/propiedades-san-jose');
+    revalidatePropertyCatalog();
 
     return NextResponse.json({
       success: true,

@@ -240,20 +240,6 @@ export async function getAllProperties(): Promise<Property[]> {
           };
         });
 
-        // Sincronización híbrida: Integrar propiedades declaradas en properties.json (ej. fichas de captación como MON-752)
-        // que no hayan sido insertadas aún en Neon Postgres para garantizar disponibilidad inmediata
-        try {
-          const fileContent = await fs.readFile(LOCAL_DB_PATH, 'utf-8');
-          const localProps: Property[] = JSON.parse(fileContent);
-          const dbRefs = new Set(dbProperties.map((p) => (p.codeRef || '').toLowerCase()));
-          const missingProps = localProps.filter((lp) => !dbRefs.has((lp.codeRef || '').toLowerCase()));
-          if (missingProps.length > 0) {
-            dbProperties.push(...missingProps);
-          }
-        } catch {
-          // Ignorar en entornos donde no se pueda acceder al archivo en disco
-        }
-
         return sortPropertiesList(dbProperties);
       }
     } catch (dbErr: any) {
@@ -540,16 +526,19 @@ export async function findPropertyBySlugOrPrevious(slug: string): Promise<{ prop
     }
   }
 
-  // 4. Fallback defensivo: Coincidencia en archivo properties.json local
-  try {
-    const fileContent = await fs.readFile(LOCAL_DB_PATH, 'utf-8');
-    const localProps: Property[] = JSON.parse(fileContent);
-    const localDirect = localProps.find((p) => (p.slug || '').toLowerCase() === cleanRequested);
-    if (localDirect) {
-      return { property: localDirect, isPrevious: false };
+  // 4. Fallback defensivo: Coincidencia en archivo properties.json local (solo cuando no hay BD remota activa)
+  const connectionString = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+  if (!connectionString) {
+    try {
+      const fileContent = await fs.readFile(LOCAL_DB_PATH, 'utf-8');
+      const localProps: Property[] = JSON.parse(fileContent);
+      const localDirect = localProps.find((p) => (p.slug || '').toLowerCase() === cleanRequested);
+      if (localDirect) {
+        return { property: localDirect, isPrevious: false };
+      }
+    } catch {
+      // Ignorar si no se puede leer el archivo
     }
-  } catch {
-    // Ignorar si no se puede leer el archivo
   }
 
   return null;

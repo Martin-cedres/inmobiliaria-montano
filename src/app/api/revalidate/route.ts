@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath, revalidateTag } from 'next/cache';
+import { revalidatePropertyCatalog } from '@/lib/cacheRevalidation';
 
 export const dynamic = 'force-dynamic';
 
@@ -49,15 +50,12 @@ async function handleRevalidation(request: NextRequest) {
 
     if (!tag && !path) {
       // Revalidación global por defecto
-      revalidateTag('properties', { expire: 0 });
-      revalidatePath('/');
-      revalidatePath('/admin');
-      revalidatePath('/sitemap.xml');
+      revalidatePropertyCatalog();
       return NextResponse.json({
         success: true,
         revalidated: true,
         type: 'all',
-        message: 'Caché completo revalidado (tag: properties, paths: /, /admin, /sitemap.xml)',
+        message: 'Caché completo del catálogo revalidado (tag: properties y todas las rutas públicas/feeds)',
         now: Date.now(),
       });
     }

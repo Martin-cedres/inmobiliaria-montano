@@ -54,6 +54,21 @@ const nextConfig: NextConfig = {
         destination: '/propiedad/se-precisan-propiedades-para-la-venta-san-jose-de-mayo-mon751',
         permanent: true,
       },
+      {
+        source: '/propiedad/alquiler-casa-3-dormitorios-zona-molino-san-jose-mon878',
+        destination: '/propiedades-san-jose',
+        permanent: true,
+      },
+      {
+        source: '/propiedad/venta-local-comercial-250m2-sarandi-716-san-jose-mon974',
+        destination: '/propiedades-san-jose',
+        permanent: true,
+      },
+      {
+        source: '/propiedad/venta-propiedad-venta-de-local-y-edificio-historico-en-zona-centrica-sarandi-716-san-jose-de-mayo-san-jose-mon974',
+        destination: '/propiedades-san-jose',
+        permanent: true,
+      },
     ];
   },
   async rewrites() {
