@@ -1599,3 +1599,11 @@
 - src/lib/cacheRevalidation.ts, src/app/api/properties/route.ts, src/app/api/properties/[id]/route.ts, src/app/api/admin/properties/reorder/route.ts, src/app/api/revalidate/route.ts: centralizada `revalidatePropertyCatalog()` para invalidar on-demand todas las rutas de listados, landings, feeds XML/JSON, sitemap y `llms.txt` (incluyendo `previousSlugs`) tras crear, editar, reordenar o eliminar propiedades.
 - next.config.ts: agregadas redirecciones permanentes (`permanent: true`, HTTP 308) hacia `/propiedades-san-jose` para `mon878`, `mon974` y el slug anterior de `mon974` para evitar errores 404.
 - Verificación local: `npx tsc --noEmit` (exit 0), `npm run build` (84/84 páginas estáticas) y pruebas HTTP en `localhost:3000` verificando redirección `308 -> /propiedades-san-jose` y ausencia total de `mon878`/`mon974` en portada, listados, `sitemap.xml`, `llms.txt` y `google-catalog.xml`. Sin `git push` ni despliegue a producción conforme a `AGENTS.md`.
+
+
+## 2026-12-04 — Tipografía consistente PC/celular (Geist)
+- Diagnóstico: `display: "optional"` en `next/font` hacía que, si Geist no llegaba en ~100 ms (primera visita/caché fría), el navegador quedara con "Geist Fallback" (Arial ajustada) toda la visita → en PC se veía Arial y en celular Geist (o viceversa).
+- src/app/layout.tsx: Geist pasa a `display: "swap"` (default de Next 16.3); `adjustFontFallback` (default) mantiene CLS ≈ 0 y el LCP no se retrasa.
+- src/app/globals.css: agregado `@theme inline { --font-sans: var(--font-geist-sans), ... }` para que la utilidad `font-sans` de Tailwind v4 use Geist (popup de CatalogMap, flyers del admin, RichTextEditor, etc.) en lugar de Segoe UI/sistema.
+- Verificación: CSS compilado en `localhost:3000` confirma `.font-sans { font-family: var(--font-geist-sans), ... }`. `next build` no pudo completarse en el sandbox del agente por bloqueo de red a fonts.googleapis.com (no es error de código). Pendiente: prueba visual del usuario y exportación de flyers (html-to-image) con Geist. Sin `git push` ni despliegue.
+- Commit y push a `main` autorizados explícitamente por el usuario para desplegar en producción (`tsc --noEmit` exit 0).

@@ -7,7 +7,8 @@ import { GlobalPageViewTracker } from "@/components/analytics/GlobalPageViewTrac
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
-  display: "optional",
+  // "swap" garantiza Geist en todos los dispositivos; adjustFontFallback (default) mantiene CLS ≈ 0.
+  display: "swap",
   preload: true,
 });
 
