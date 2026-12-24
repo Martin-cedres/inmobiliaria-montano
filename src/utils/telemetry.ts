@@ -27,6 +27,7 @@ export function getAnonymousSessionId(): string {
 
 export interface TrackEventOptions {
   eventType: ConversionEventType;
+  propertyId?: string;
   pagePath?: string;
   buttonPosition?: ButtonPosition;
   propertySlug?: string;
@@ -46,6 +47,7 @@ export async function trackConversionEvent(options: TrackEventOptions): Promise<
   try {
     const payload = {
       eventType: options.eventType,
+      propertyId: options.propertyId,
       pagePath: options.pagePath || window.location.pathname,
       buttonPosition: options.buttonPosition,
       propertySlug: options.propertySlug,
@@ -86,6 +88,7 @@ export function trackPageView(pagePath?: string): void {
 export function trackPropertyView(property: Property): void {
   trackConversionEvent({
     eventType: 'property_view',
+    propertyId: property.id,
     pagePath: `/propiedad/${property.slug}`,
     propertySlug: property.slug,
     propertyCategory: property.category,
@@ -107,6 +110,7 @@ export function trackWhatsappClick(params: {
 }): void {
   trackConversionEvent({
     eventType: 'whatsapp_click',
+    propertyId: params.property?.id,
     buttonPosition: params.buttonPosition,
     pagePath: params.pagePath,
     propertySlug: params.property?.slug,

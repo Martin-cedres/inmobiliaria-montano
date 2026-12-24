@@ -21,6 +21,10 @@ interface TelemetryDataStorage {
   seoRecords: SeoTelemetryRecord[];
 }
 
+declare global {
+  var __im_telemetry_cache__: TelemetryDataStorage | undefined;
+}
+
 // Datos iniciales de auditoría y telemetría de Search Console de muestra/histórico
 const INITIAL_SEO_RECORDS: SeoTelemetryRecord[] = [
   {
@@ -137,33 +141,49 @@ const INITIAL_SEO_RECORDS: SeoTelemetryRecord[] = [
 ];
 
 function ensureTelemetryStorage(): TelemetryDataStorage {
+  if (globalThis.__im_telemetry_cache__) {
+    return globalThis.__im_telemetry_cache__;
+  }
+
   try {
     if (!fs.existsSync(TELEMETRY_FILE_PATH)) {
       const initialData: TelemetryDataStorage = {
         conversionEvents: [],
         seoRecords: INITIAL_SEO_RECORDS,
       };
-      fs.writeFileSync(TELEMETRY_FILE_PATH, JSON.stringify(initialData, null, 2), 'utf-8');
+      globalThis.__im_telemetry_cache__ = initialData;
+      if (process.env.VERCEL !== '1') {
+        fs.writeFileSync(TELEMETRY_FILE_PATH, JSON.stringify(initialData, null, 2), 'utf-8');
+      }
       return initialData;
     }
 
     const content = fs.readFileSync(TELEMETRY_FILE_PATH, 'utf-8');
-    const parsed = JSON.parse(content);
+    const parsed: TelemetryDataStorage = JSON.parse(content);
     if (!parsed.seoRecords || parsed.seoRecords.length === 0) {
       parsed.seoRecords = INITIAL_SEO_RECORDS;
-      fs.writeFileSync(TELEMETRY_FILE_PATH, JSON.stringify(parsed, null, 2), 'utf-8');
+      if (process.env.VERCEL !== '1') {
+        fs.writeFileSync(TELEMETRY_FILE_PATH, JSON.stringify(parsed, null, 2), 'utf-8');
+      }
     }
+    globalThis.__im_telemetry_cache__ = parsed;
     return parsed;
   } catch (error) {
     console.error('Error leyendo telemetry_data.json, usando memoria:', error);
-    return {
+    const fallbackData: TelemetryDataStorage = {
       conversionEvents: [],
       seoRecords: INITIAL_SEO_RECORDS,
     };
+    globalThis.__im_telemetry_cache__ = fallbackData;
+    return fallbackData;
   }
 }
 
 function saveTelemetryStorage(data: TelemetryDataStorage): void {
+  globalThis.__im_telemetry_cache__ = data;
+  if (process.env.VERCEL === '1') {
+    return;
+  }
   try {
     const dir = path.dirname(TELEMETRY_FILE_PATH);
     if (!fs.existsSync(dir)) {

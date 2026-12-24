@@ -1,19 +1,29 @@
 import { NextResponse } from 'next/server';
-import { getAllProperties, saveProperty } from '@/lib/propertiesStore';
+import { getAllProperties, getCachedProperties, saveProperty } from '@/lib/propertiesStore';
 import { revalidatePropertyCatalog } from '@/lib/cacheRevalidation';
 import { generatePropertySlug } from '@/utils/seo';
 import { Property } from '@/types/property';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
-    const properties = await getAllProperties();
-    return NextResponse.json({
-      success: true,
-      count: properties.length,
-      data: properties,
-    });
+    const fresh = new URL(request.url).searchParams.get('fresh') === '1';
+    const properties = fresh ? await getAllProperties() : await getCachedProperties();
+    return NextResponse.json(
+      {
+        success: true,
+        count: properties.length,
+        data: properties,
+      },
+      {
+        headers: {
+          'Cache-Control': fresh
+            ? 'no-store, no-cache, must-revalidate'
+            : 'public, s-maxage=3600, stale-while-revalidate=86400',
+        },
+      }
+    );
   } catch (error: any) {
     console.error('Error fetching properties:', error);
     return NextResponse.json(

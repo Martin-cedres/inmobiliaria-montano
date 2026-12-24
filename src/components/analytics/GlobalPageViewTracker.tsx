@@ -11,13 +11,15 @@ function GlobalPageViewTrackerInner() {
 
   useEffect(() => {
     if (!pathname) return;
+    if (typeof navigator !== 'undefined' && navigator.webdriver) return;
 
-    // Ignorar rutas administrativas, autenticación o APIs
+    // Ignorar rutas administrativas, autenticación, APIs o fichas de propiedad (trackeadas por PropertyTracker)
     if (
       pathname.startsWith('/admin') ||
       pathname.startsWith('/login') ||
       pathname.startsWith('/api') ||
-      pathname.startsWith('/_next')
+      pathname.startsWith('/_next') ||
+      pathname.startsWith('/propiedad/')
     ) {
       return;
     }
@@ -27,6 +29,14 @@ function GlobalPageViewTrackerInner() {
     // Evitar disparos duplicados en el mismo render o hidratación
     if (lastTrackedRef.current === currentUrl) return;
     lastTrackedRef.current = currentUrl;
+
+    try {
+      const storageKey = `im_pv_${pathname}`;
+      if (sessionStorage.getItem(storageKey)) return;
+      sessionStorage.setItem(storageKey, '1');
+    } catch {
+      // Silencioso si sessionStorage no está disponible
+    }
 
     // Enviar evento de telemetría de forma diferida tras el render crítico
     const defer = typeof window !== 'undefined' && 'requestIdleCallback' in window

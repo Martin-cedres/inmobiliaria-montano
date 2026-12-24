@@ -184,7 +184,7 @@ export default function AdminDashboardPage() {
     setIsLoading(true);
     try {
       const [resProps, resTel] = await Promise.all([
-        fetch('/api/properties'),
+        fetch('/api/properties?fresh=1', { cache: 'no-store' }),
         fetch('/api/admin/telemetry'),
       ]);
 

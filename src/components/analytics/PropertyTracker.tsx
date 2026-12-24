@@ -12,12 +12,25 @@ interface PropertyTrackerProps {
 
 export function PropertyTracker({ propertyId, property }: PropertyTrackerProps) {
   useEffect(() => {
-    if (propertyId) {
-      trackPropertyEvent(propertyId, 'view');
+    if (typeof navigator !== 'undefined' && navigator.webdriver) return;
+
+    const id = propertyId || property?.id;
+    if (!id && !property) return;
+
+    if (id) {
+      try {
+        const storageKey = `im_viewed_prop_${id}`;
+        if (sessionStorage.getItem(storageKey)) return;
+        sessionStorage.setItem(storageKey, '1');
+      } catch {
+        // Silencioso si sessionStorage no está disponible
+      }
     }
+
     if (property) {
       trackConversionEvent({
         eventType: 'property_view',
+        propertyId: id,
         pagePath: `/propiedad/${property.slug}`,
         propertySlug: property.slug,
         propertyCategory: property.category,
@@ -25,6 +38,8 @@ export function PropertyTracker({ propertyId, property }: PropertyTrackerProps) 
         operation: property.operation,
         location: property.location.city || 'San José de Mayo',
       });
+    } else if (id) {
+      trackPropertyEvent(id, 'view');
     }
   }, [propertyId, property]);
 
@@ -32,12 +47,11 @@ export function PropertyTracker({ propertyId, property }: PropertyTrackerProps) 
 }
 
 export function handleWhatsAppClickTrack(propertyId: string, property?: Property) {
-  if (propertyId) {
-    trackPropertyEvent(propertyId, 'whatsapp_click');
-  }
+  const id = propertyId || property?.id;
   if (property) {
     trackConversionEvent({
       eventType: 'whatsapp_click',
+      propertyId: id,
       buttonPosition: 'property',
       pagePath: `/propiedad/${property.slug}`,
       propertySlug: property.slug,
@@ -46,6 +60,8 @@ export function handleWhatsAppClickTrack(propertyId: string, property?: Property
       operation: property.operation,
       location: property.location.city || 'San José de Mayo',
     });
+  } else if (id) {
+    trackPropertyEvent(id, 'whatsapp_click');
   }
 }
 

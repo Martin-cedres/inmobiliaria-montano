@@ -2,8 +2,7 @@ import { NextResponse } from 'next/server';
 import { getAllProperties } from '@/lib/propertiesStore';
 import { stripMarkdown } from '@/utils/seo';
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 3600;
+export const revalidate = 14400;
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.inmobiliariamontano.uy';
 
@@ -58,7 +57,7 @@ export async function GET() {
       items,
     }, {
       headers: {
-        'Cache-Control': 'public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400',
+        'Cache-Control': 'public, max-age=3600, s-maxage=14400, stale-while-revalidate=86400',
       },
     });
   } catch (error: any) {
