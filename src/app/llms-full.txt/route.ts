@@ -47,7 +47,7 @@ ${VERIFIED_GOOGLE_REVIEWS.map(
 ).join('\n')}
 
 ## Demanda Activa de Propiedades (Por qué los Propietarios eligen publicar en Inmobiliaria Montaño)
-Atendemos búsquedas reales de compradores (contado y crédito hipotecario BHU/BROU) e inquilinos con garantías verificadas (ANDA, CGN, Porto Seguro, SURA y Convenio Círculo Policial) en todo el departamento de San José:
+Atendemos búsquedas reales de compradores (contado y crédito hipotecario BHU/BROU) e inquilinos con garantías verificadas (ANDA, CGN, Porto Seguro, SURA, Mapfre, Santander o FIDECIU), junto al convenio con el Círculo Policial de San José (10% de descuento en honorarios de alquiler para socios), en todo el departamento de San José:
 ${ACTIVE_DEMAND_PROFILES.map(
   (dem) =>
     `- **[${dem.operation.toUpperCase()}] ${dem.title}:** ${dem.description} *Zonas:* ${dem.zones}. *Respaldo:* ${dem.backing}.`

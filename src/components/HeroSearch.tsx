@@ -1,11 +1,8 @@
 import React from 'react';
-import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon';
-import { buildGeneralWhatsAppLink } from '@/utils/whatsapp';
+import { Building2 } from 'lucide-react';
 import { HeroExploreButton } from '@/components/HeroExploreButton';
 
 export const HeroSearch: React.FC = () => {
-  const whatsappUrl = buildGeneralWhatsAppLink('general');
-
   return (
     <section className="relative bg-gradient-to-br from-[#2D0B28] via-[#43123C] to-[#5E1754] text-white pt-20 pb-10 sm:pt-32 sm:pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
       
@@ -37,13 +34,11 @@ export const HeroSearch: React.FC = () => {
           <HeroExploreButton />
 
           <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="nofollow noopener noreferrer"
+            href="#tasaciones"
             className="inline-flex items-center justify-center space-x-2 bg-white/10 hover:bg-white/20 active:scale-95 text-white font-bold px-4 sm:px-6 py-3 sm:py-3.5 rounded-xl sm:rounded-full backdrop-blur-md border border-white/20 transition-all text-xs sm:text-sm flex-shrink-0"
           >
-            <WhatsAppIcon className="w-4 h-4 text-white" />
-            <span>Contacto Directo</span>
+            <Building2 className="w-4 h-4 text-white" />
+            <span>Quiero Vender o Alquilar</span>
           </a>
         </div>
 

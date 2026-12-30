@@ -33,9 +33,9 @@ const PAGE_URL = `${BASE_URL}/casas-en-venta-san-jose-de-mayo`;
 export const revalidate = 86400; // 24 horas ISR
 
 export const metadata: Metadata = {
-  title: 'Casas en Venta en San José de Mayo: Centro, Molino y Aptas Banco | Inmobiliaria Montaño',
+  title: 'Casas en Venta en San José de Mayo',
   description:
-    'Catálogo exclusivo de casas en venta en San José de Mayo. Opciones en Centro, Plaza Arriaga, Barrio Molino y Parque Rodó. Títulos al día, régimen PH y aptas para crédito bancario (BHU/BROU) con Daniel Montaño al 092 776 715.',
+    'Casas en venta en San José de Mayo: Centro, Molino, Arriaga y Parque Rodó. Títulos al día y opciones aptas para banco con Daniel Montaño.',
   keywords: [
     'casas en venta en san jose de mayo',
     'casas en venta san jose de mayo',

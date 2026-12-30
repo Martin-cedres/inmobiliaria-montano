@@ -11,6 +11,8 @@ import { AppraisalPageForm } from '@/components/appraisal/AppraisalPageForm';
 import { DepartmentInterlinking } from '@/components/seo/DepartmentInterlinking';
 import { ActiveDemandBoard } from '@/components/ActiveDemandBoard';
 import { GoogleReviewsSection } from '@/components/GoogleReviewsSection';
+import { RecentClosuresSection } from '@/components/RecentClosuresSection';
+import { getCachedProperties } from '@/lib/propertiesStore';
 import { buildGeneralWhatsAppLink } from '@/utils/whatsapp';
 import {
   Home as HomeIcon,
@@ -33,9 +35,9 @@ const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.inmobiliariamo
 const PAGE_URL = `${BASE_URL}/alquilar-mi-propiedad-san-jose`;
 
 export const metadata: Metadata = {
-  title: 'Alquilar y Administrar mi Propiedad en San José | Inmobiliaria Montaño',
+  title: 'Alquilar mi Propiedad en San José',
   description:
-    'Búsqueda activa de casas, apartamentos y locales para alquilar en San José de Mayo. Inquilinos calificados, garantías seguras (ANDA, CGN, Aseguradoras) y administración mensual sin complicaciones con Daniel Montaño al 092 776 715.',
+    'Alquilá y administrá tu casa, apartamento o local en San José con garantías formales, inventario fotográfico y cobro puntual con Daniel Montaño.',
   keywords: [
     'alquilar mi casa san jose',
     'administracion de propiedades san jose de mayo',
@@ -114,7 +116,10 @@ const FAQS: FaqItem[] = [
   },
 ];
 
-export default function AlquilarPropiedadPage() {
+export const revalidate = 86400;
+
+export default async function AlquilarPropiedadPage() {
+  const properties = await getCachedProperties();
   const contactWhatsappUrl = buildGeneralWhatsAppLink('alquilar_propiedad');
 
   return (
@@ -271,7 +276,7 @@ export default function AlquilarPropiedadPage() {
         <ActiveDemandBoard
           defaultFilter="alquiler"
           title="Búsquedas Activas de Alquiler en San José"
-          subtitle="Inquilinos con garantías verificadas (ANDA, CGN, Porto Seguro, SURA y Convenio Círculo Policial) buscan activamente estas tipologías."
+          subtitle="Inquilinos con garantías verificadas (ANDA, CGN, Porto Seguro, SURA, Mapfre, Santander o FIDECIU) buscan activamente estas tipologías. Además, nuestro convenio con el Círculo Policial de San José acelera la colocación."
         />
 
         {/* 4. Los 4 Pilares de Administración de Inmobiliaria Montaño */}
@@ -415,7 +420,7 @@ export default function AlquilarPropiedadPage() {
                   Convenio con el Círculo Policial de San José
                 </h3>
                 <p className="text-xs sm:text-sm text-purple-200 max-w-xl">
-                  Acceso directo a una cartera calificada de funcionarios y socios con retención segura de haberes y <strong>10% de bonificación</strong> en honorarios de arrendamiento.
+                  Beneficio exclusivo de <strong>10% de descuento en los honorarios inmobiliarios de alquiler</strong> para socios del Círculo Policial de San José, lo que acelera la colocación con demanda de inquilinos con ingresos estables, siempre respaldados por garantías formales (ANDA, CGN, Porto Seguro, SURA, Mapfre, Santander o FIDECIU).
                 </p>
               </div>
             </div>
@@ -439,9 +444,20 @@ export default function AlquilarPropiedadPage() {
             badgeText="Alquiler y Administración"
             titleText="Ofrecé tu propiedad en alquiler"
             subtitleText="Sin compromiso ni costo inicial. Te respondemos en menos de 24 horas para coordinar el relevamiento."
+            submitText="Ofrecer mi propiedad en alquiler"
             sourcePage="/alquilar-mi-propiedad-san-jose"
           />
         </section>
+
+        {/* 6.2. Operaciones Concretadas (Prueba Social Real) */}
+        <RecentClosuresSection
+          properties={properties}
+          defaultOperation="alquiler"
+          title="Operaciones Concretadas en San José"
+          subtitle="Resultados reales de colocación rápida con garantías formales y seguimiento directo de Daniel Montaño."
+          ctaHref="#formulario-alquiler"
+          ctaLabel="Ofrecer mi propiedad en alquiler"
+        />
 
         {/* 6.5. Prueba Social Verificada de Google Maps */}
         <GoogleReviewsSection />

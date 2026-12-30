@@ -11,6 +11,7 @@ interface AppraisalPageFormProps {
   badgeText?: string;
   titleText?: string;
   subtitleText?: string;
+  submitText?: string;
   sourcePage?: string;
 }
 
@@ -19,6 +20,7 @@ export function AppraisalPageForm({
   badgeText = 'Formulario de Tasación',
   titleText = 'Completá los datos de tu inmueble',
   subtitleText = 'Sin compromiso ni costo inicial. Te respondemos en menos de 24 horas.',
+  submitText,
   sourcePage,
 }: AppraisalPageFormProps = {}) {
   const router = useRouter();
@@ -127,12 +129,12 @@ export function AppraisalPageForm({
               onChange={(e) => setPropertyType(e.target.value)}
               className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#5E1754] text-slate-900 cursor-pointer"
             >
-              <option value="casa">🏡 Casa Urbana</option>
-              <option value="apartamento">🏢 Apartamento</option>
-              <option value="terreno">📐 Terreno / Solar</option>
-              <option value="chacra">🌾 Chacra / Fracción de Campo</option>
-              <option value="local">🏪 Local Comercial</option>
-              <option value="deposito">📦 Galpón / Depósito</option>
+              <option value="casa">Casa Urbana</option>
+              <option value="apartamento">Apartamento</option>
+              <option value="terreno">Terreno / Solar</option>
+              <option value="chacra">Chacra / Fracción de Campo</option>
+              <option value="local">Local Comercial</option>
+              <option value="deposito">Galpón / Depósito</option>
             </select>
           </div>
 
@@ -182,7 +184,13 @@ export function AppraisalPageForm({
           type="submit"
           className="w-full bg-[#E85D04] hover:bg-[#FF8500] active:scale-98 text-white font-extrabold py-3.5 px-6 rounded-xl shadow-lg transition-all flex items-center justify-center space-x-2 text-sm sm:text-base cursor-pointer"
         >
-          <span>Solicitar Tasación por WhatsApp</span>
+          <span>
+            {submitText && operationType === defaultOperation
+              ? submitText
+              : operationType === 'alquiler'
+              ? 'Ofrecer mi propiedad en alquiler'
+              : 'Solicitar Tasación por WhatsApp'}
+          </span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </form>

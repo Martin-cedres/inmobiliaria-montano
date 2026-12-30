@@ -8,7 +8,7 @@ import { CheckCircle2, Home, PhoneCall, ArrowLeft } from 'lucide-react';
 import { buildGeneralWhatsAppLink } from '@/utils/whatsapp';
 
 export const metadata: Metadata = {
-  title: '¡Muchas Gracias por tu Contacto! | Inmobiliaria Montaño',
+  title: 'Gracias por tu Contacto',
   description: 'Hemos recibido tu solicitud de tasación o contacto. Daniel Montaño se comunicará contigo a la brevedad.',
   robots: {
     index: false,

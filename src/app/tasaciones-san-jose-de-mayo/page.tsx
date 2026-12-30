@@ -27,9 +27,9 @@ const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.inmobiliariamo
 const PAGE_URL = `${BASE_URL}/tasaciones-san-jose-de-mayo`;
 
 export const metadata: Metadata = {
-  title: 'Tasaciones Inmobiliarias en San José de Mayo: ¿Cuánto Vale tu Propiedad? | Montaño',
+  title: 'Tasaciones en San José de Mayo',
   description:
-    'Tasación profesional de casas, terrenos y chacras en San José de Mayo. Conocé el verdadero valor de mercado de tu propiedad con Daniel Montaño al 092 776 715. Informes en 24-48 hs.',
+    'Tasación profesional de casas, terrenos y chacras en San José de Mayo. Conocé el valor real de tu propiedad en 24-48 hs con Daniel Montaño.',
   keywords: [
     'tasaciones inmobiliarias san jose',
     'tasaciones san jose de mayo',

@@ -10,6 +10,8 @@ import { VenderPropiedadJsonLd } from '@/components/seo/VenderPropiedadJsonLd';
 import { AppraisalPageForm } from '@/components/appraisal/AppraisalPageForm';
 import { ActiveDemandBoard } from '@/components/ActiveDemandBoard';
 import { GoogleReviewsSection } from '@/components/GoogleReviewsSection';
+import { RecentClosuresSection } from '@/components/RecentClosuresSection';
+import { getCachedProperties } from '@/lib/propertiesStore';
 import { buildGeneralWhatsAppLink } from '@/utils/whatsapp';
 import {
   Home as HomeIcon,
@@ -33,9 +35,9 @@ const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.inmobiliariamo
 const PAGE_URL = `${BASE_URL}/vender-propiedad-san-jose`;
 
 export const metadata: Metadata = {
-  title: 'Estamos en Búsqueda de Propiedades en San José | Inmobiliaria Montaño',
+  title: 'Vender Propiedad en San José',
   description:
-    'Estamos en búsqueda de casas, apartamentos, terrenos y campos en San José. Si estás considerando vender, nos interesa conocer tu propiedad. Contactanos para conversar sobre las posibilidades de venta.',
+    '¿Querés vender tu casa, terreno o campo en San José? Compradores calificados, tasación sin costo y gestión directa con Daniel Montaño.',
   keywords: [
     'vender propiedad san jose de mayo',
     'vender casa san jose uruguay',
@@ -114,7 +116,10 @@ const FAQS: FaqItem[] = [
   },
 ];
 
-export default function VenderPropiedadPage() {
+export const revalidate = 86400;
+
+export default async function VenderPropiedadPage() {
+  const properties = await getCachedProperties();
   const contactWhatsappUrl = buildGeneralWhatsAppLink('vender');
 
   return (
@@ -414,6 +419,15 @@ export default function VenderPropiedadPage() {
             </a>
           </div>
         </section>
+
+        {/* 5.2. Operaciones Recientes (Prueba Social Real) */}
+        <RecentClosuresSection
+          properties={properties}
+          defaultOperation="venta"
+          title="Operaciones Recientes en San José"
+          subtitle="Inmuebles vendidos, reservados y alquilados recientemente gracias a nuestra cartera activa de compradores e inquilinos calificados."
+          ctaLabel="Ofrecer mi propiedad para vender"
+        />
 
         {/* 5.5. Prueba Social Verificada de Google Maps */}
         <GoogleReviewsSection />

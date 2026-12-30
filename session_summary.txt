@@ -1615,3 +1615,24 @@
   2. Rutas estáticas y feeds: 9 rutas (`.well-known/agent-card.json`, `oauth-authorization-server`, `oauth-protected-resource`, `auth.md`, y sus equivalentes en `/api/well-known/*`) convertidas a `force-static` + `revalidate = 86400` + `Cache-Control: public, max-age=86400, s-maxage=86400`; `src/app/google-catalog.xml/route.ts` y `src/app/api/feeds/google-catalog.json/route.ts` sin `force-dynamic`, `revalidate = 14400` y `s-maxage=14400, stale-while-revalidate=86400`.
   3. APIs y OG: `src/app/api/properties/route.ts` (usa `getCachedProperties()` con `s-maxage=3600, stale-while-revalidate=86400` y soporta `?fresh=1` con `getAllProperties()` + `no-store`), `src/app/admin/page.tsx` (`fetch('/api/properties?fresh=1', { cache: 'no-store' })`) y `src/app/api/og/propiedad/[slug]/route.tsx` (`max-age=86400, s-maxage=604800, stale-while-revalidate=2592000`).
 - Verificación: `npx tsc --noEmit` OK (0 errores) y `npm run build` OK (95/95 rutas estáticas/SSG; `.well-known/*` y `auth.md` en `1d`, feeds de Google Catalog en `4h`).
+
+---
+[2026-12-30] Fase 1 — Auditoría SEO, Conversión y Copywriting (sin nuevas landings ni push):
+- Convenio Círculo Policial de San José: eliminada la referencia a "retención segura de haberes" y separado el convenio del paréntesis de garantías formales (ANDA, CGN, Porto Seguro, SURA, Mapfre, Santander, FIDECIU), precisando que es 10% de descuento en honorarios inmobiliarios de alquiler para socios. Editados: `src/app/alquilar-mi-propiedad-san-jose/page.tsx`, `src/components/OwnerCaptureBanner.tsx`, `src/data/reviewsAndDemands.ts`, `src/app/llms-full.txt/route.ts`, `src/components/admin/flyer-templates/closurePresets.ts` y `src/db/properties.json` (`MON-752`; si vive también en Neon DB, actualizar desde `/admin`).
+- Encabezados técnicos SEO, contadores bajos y cero emojis: en `src/components/seo/AiOverviewMagnetSection.tsx` se reemplazaron "Desglose Indexable de Cartera Activa" por "Propiedades por categoría" y "Rastreo Indexable Googlebot" por "Catálogos por categoría", se quitó el emoji `⭐` y se re-enmarcaron categorías con `< 4` unidades como "Alta rotación" / "Demanda activa".
+- Meta títulos duplicados y descripciones (130–145 chars): corregidos en `src/app/page.tsx` (`title.absolute`), `src/app/vender-propiedad-san-jose/page.tsx`, `src/app/alquilar-mi-propiedad-san-jose/page.tsx`, `src/app/tasaciones-san-jose-de-mayo/page.tsx`, `src/app/alquileres-san-jose-de-mayo/page.tsx`, `src/app/casas-en-venta-san-jose-de-mayo/page.tsx`, `src/app/locales-comerciales-y-galpones-san-jose/page.tsx`, `src/app/terrenos-y-chacras-san-jose/page.tsx` y `src/app/gracias/page.tsx`.
+- Conversión y UX:
+  - `src/components/OwnerLeadSection.tsx`: eliminada la repetición del badge "Alta Demanda • Respuesta Inmediata" y titular en mobile; quitados emojis de `<option>`.
+  - `src/components/HeroSearch.tsx`: CTA secundario cambiado de "Contacto Directo" a "Quiero Vender o Alquilar" apuntando a `#tasaciones`.
+  - `src/components/appraisal/AppraisalPageForm.tsx`: agregado prop `submitText`, texto dinámico según operación ("Ofrecer mi propiedad en alquiler" al seleccionar alquiler) y quitados emojis de `<option>`. Configurado en `/alquilar-mi-propiedad-san-jose`.
+- Verificación: grep de regresión limpio (0 coincidencias indebidas), `npx tsc --noEmit` OK y `npm run build` OK (95/95 páginas generadas). Sin `git push` ni despliegue.
+
+---
+[2026-12-30] Bloque A Parte 1 — Componente automático de Cierres Recientes (sin calculadora, sin nuevas landings ni push):
+- Creado `src/components/RecentClosuresSection.tsx` (Server Component): filtra propiedades con estado `vendido`, `alquilado` o `reservado`, ordena por prioridad según `defaultOperation` (`venta` / `alquiler` / general) y desempate por `updatedAt`, adapta la grilla según cantidad (1–4), muestra badge de estado (`VENDIDO`, `ALQUILADO`, `RESERVADO`), categoría, ubicación y CTA para propietarios hacia ancla o WhatsApp.
+- Integrado en:
+  - `src/app/page.tsx` (entre `GoogleReviewsSection` y `OwnerCaptureBanner`, CTA `#tasaciones`).
+  - `src/app/vender-propiedad-san-jose/page.tsx` (convertida a `async` con ISR `revalidate = 86400`, `defaultOperation="venta"`).
+  - `src/app/alquilar-mi-propiedad-san-jose/page.tsx` (convertida a `async` con ISR `revalidate = 86400`, `defaultOperation="alquiler"`, CTA `#formulario-alquiler`).
+- Verificación: `npx tsc --noEmit` OK (0 errores) y `npm run build` OK (95/95 páginas generadas; ambas landings de captación quedaron con ISR `1d`). Sin `git push` ni despliegue.
+- Deploy a producción autorizado explícitamente por el usuario: commit y `git push origin main` para desplegar Fase 1 y Bloque A Parte 1 en Vercel.

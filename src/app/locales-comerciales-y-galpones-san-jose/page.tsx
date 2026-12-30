@@ -30,9 +30,9 @@ const PAGE_URL = `${BASE_URL}/locales-comerciales-y-galpones-san-jose`;
 export const revalidate = 86400; // 24 horas ISR
 
 export const metadata: Metadata = {
-  title: 'Locales Comerciales, Galpones y Predios Industriales en San José | Montaño',
+  title: 'Locales y Galpones en San José',
   description:
-    'Alquiler y venta de locales comerciales, depósitos, galpones y predios industriales en San José de Mayo y Bypass Rutas 3 y 11. Ubicaciones comerciales y logísticas estratégicas con Daniel Montaño.',
+    'Alquiler y venta de locales comerciales, galpones y predios industriales en San José de Mayo y Bypass Rutas 3 y 11 con Daniel Montaño.',
   keywords: [
     'locales comerciales en san jose de mayo',
     'alquiler de locales comerciales san jose uruguay',

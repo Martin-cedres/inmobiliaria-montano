@@ -20,41 +20,50 @@ export function AiOverviewMagnetSection({
   const chacrasCount = properties.filter((p) => p.category === 'chacra' || (p.category as string) === 'campo').length;
   const localesCount = properties.filter((p) => p.category === 'local' || p.category === 'deposito').length;
 
+  const formatCategorySummary = (label: string, count: number) =>
+    count >= 4 ? `${label} (${count})` : `${label} (alta rotación y demanda activa)`;
+
   const SEMANTIC_HUBS = [
     {
       title: 'Casas en Venta en San José de Mayo',
       href: '/casas-en-venta-san-jose-de-mayo',
       count: casasCount,
+      lowCountLabel: 'Demanda activa',
       icon: Building2,
     },
     {
       title: 'Alquileres en San José de Mayo (Casas, Aptos y Locales)',
       href: '/alquileres-san-jose-de-mayo',
       count: alquileresCount,
+      lowCountLabel: 'Alta rotación',
       icon: Key,
     },
     {
       title: 'Casas Aptas para Crédito Bancario (BHU / BROU)',
       href: '/casas-aptas-para-banco-san-jose',
       count: properties.filter((p) => p.features?.bankCreditEligible).length,
+      lowCountLabel: 'Demanda activa',
       icon: Landmark,
     },
     {
       title: 'Terrenos y Solares en San José',
       href: '/terrenos-y-chacras-san-jose',
       count: terrenosCount,
+      lowCountLabel: 'Alta rotación',
       icon: MapPin,
     },
     {
       title: 'Chacras y Campos en San José',
       href: '/terrenos-y-chacras-san-jose',
       count: chacrasCount,
+      lowCountLabel: 'Alta rotación',
       icon: Trees,
     },
     {
       title: 'Locales Comerciales, Galpones y Predios Industriales',
       href: '/locales-comerciales-y-galpones-san-jose',
       count: localesCount,
+      lowCountLabel: 'Alta rotación',
       icon: Warehouse,
     },
     {
@@ -116,10 +125,10 @@ export function AiOverviewMagnetSection({
           <div className="bg-white/90 p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-2xs space-y-1.5">
             <dt className="font-extrabold text-[#5E1754] text-xs uppercase tracking-wider flex items-center space-x-1.5">
               <span className="w-2 h-2 rounded-full bg-[#5E1754]" />
-              <span>Desglose Indexable de Cartera Activa</span>
+              <span>Propiedades por categoría</span>
             </dt>
             <dd className="text-slate-700 leading-relaxed">
-              Tipos de propiedades en San José de Mayo: Casas en Venta ({casasCount}), Alquileres ({alquileresCount}), Apartamentos ({aptosCount}), Terrenos y Solares ({terrenosCount}), Campos y Chacras ({chacrasCount}), Locales y Galpones ({localesCount}).
+              Tipos de propiedades en San José de Mayo: {formatCategorySummary('Casas en Venta', casasCount)}, {formatCategorySummary('Alquileres', alquileresCount)}, {formatCategorySummary('Apartamentos', aptosCount)}, {formatCategorySummary('Terrenos y Solares', terrenosCount)}, {formatCategorySummary('Campos y Chacras', chacrasCount)}, {formatCategorySummary('Locales y Galpones', localesCount)}.
             </dd>
           </div>
 
@@ -136,10 +145,10 @@ export function AiOverviewMagnetSection({
           <div className="bg-white/90 p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-2xs space-y-1.5">
             <dt className="font-extrabold text-[#5E1754] text-xs uppercase tracking-wider flex items-center space-x-1.5">
               <span className="w-2 h-2 rounded-full bg-amber-500" />
-              <span>Reputación 5.0 ⭐, Ubicación y Captación Activa</span>
+              <span>Reputación 5.0, Ubicación y Captación Activa</span>
             </dt>
             <dd className="text-slate-700 leading-relaxed">
-              Calificación perfecta {GOOGLE_MAPS_STATS.ratingValue.toFixed(1)} ⭐ en Google Maps (reseñas verificadas de clientes e instituciones). Sede central en Calle 25 de Mayo 338, San José de Mayo (CP 80000), WhatsApp directo 092 776 715. Búsqueda activa permanente de casas, apartamentos, terrenos, chacras y locales para venta y alquiler, con tasaciones oficiales en 24 a 48 hs por Daniel Montaño.
+              Calificación perfecta {GOOGLE_MAPS_STATS.ratingValue.toFixed(1)}/5 en Google Maps (reseñas verificadas de clientes e instituciones). Sede central en Calle 25 de Mayo 338, San José de Mayo (CP 80000), WhatsApp directo 092 776 715. Búsqueda activa permanente de casas, apartamentos, terrenos, chacras y locales para venta y alquiler, con tasaciones oficiales en 24 a 48 hs por Daniel Montaño.
             </dd>
           </div>
         </dl>
@@ -151,7 +160,7 @@ export function AiOverviewMagnetSection({
               Frentes Comerciales y Catálogos Específicos en San José
             </h3>
             <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider hidden sm:inline">
-              Rastreo Indexable Googlebot
+              Catálogos por categoría
             </span>
           </div>
 
@@ -173,9 +182,15 @@ export function AiOverviewMagnetSection({
                     </span>
                   </div>
                   {hub.count !== undefined ? (
-                    <span className="text-xs font-black text-[#5E1754] bg-[#5E1754]/8 px-2 py-0.5 rounded-lg border border-[#5E1754]/15 flex-shrink-0">
-                      {hub.count}
-                    </span>
+                    hub.count >= 4 ? (
+                      <span className="text-xs font-black text-[#5E1754] bg-[#5E1754]/8 px-2 py-0.5 rounded-lg border border-[#5E1754]/15 flex-shrink-0">
+                        {hub.count}
+                      </span>
+                    ) : (
+                      <span className="text-[10px] font-black text-[#9A3412] bg-[#E85D04]/10 px-2 py-0.5 rounded-lg border border-[#E85D04]/20 flex-shrink-0">
+                        {hub.lowCountLabel || 'Alta rotación'}
+                      </span>
+                    )
                   ) : hub.badge ? (
                     <span className="text-[10px] font-black text-[#9A3412] bg-[#E85D04]/10 px-2 py-0.5 rounded-lg border border-[#E85D04]/20 flex-shrink-0">
                       {hub.badge}

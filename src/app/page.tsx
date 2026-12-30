@@ -10,12 +10,13 @@ import { FloatingWhatsApp } from '@/components/FloatingWhatsApp';
 import { RealEstateAgentJsonLd } from '@/components/seo/RealEstateAgentJsonLd';
 import { AiOverviewMagnetSection } from '@/components/seo/AiOverviewMagnetSection';
 import { GoogleReviewsSection } from '@/components/GoogleReviewsSection';
+import { RecentClosuresSection } from '@/components/RecentClosuresSection';
 import { getCachedProperties } from '@/lib/propertiesStore';
 
 export const metadata: Metadata = {
-  title: 'Inmobiliaria Montaño | Casas en Venta, Alquileres y Tasaciones en San José de Mayo',
+  title: { absolute: 'Inmobiliaria Montaño | Casas y Alquileres en San José' },
   description:
-    'Inmobiliaria Montaño en San José de Mayo (25 de Mayo 338). Especialidad: Venta y alquiler de casas, apartamentos, terrenos, chacras y locales. Tasaciones y aptas banco.',
+    'Inmobiliaria en San José de Mayo (25 de Mayo 338). Venta y alquiler de casas, terrenos, chacras, locales y tasaciones con Daniel Montaño.',
   alternates: {
     canonical: '/',
   },
@@ -79,6 +80,9 @@ export default async function Home() {
 
       {/* 4.5. Prueba Social Verificada en Google Maps (Modo Ejecutivo Compacto) */}
       <GoogleReviewsSection compact />
+
+      {/* 4.8. Operaciones Recientes (Prueba Social Real de Cierres) */}
+      <RecentClosuresSection properties={initialProperties} ctaHref="#tasaciones" />
 
       {/* 5. Banner de Alto Impacto para Propietarios (Flyer Oficial Montaño) */}
       <OwnerCaptureBanner variant="home" />

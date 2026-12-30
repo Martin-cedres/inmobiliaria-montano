@@ -31,9 +31,9 @@ const PAGE_URL = `${BASE_URL}/terrenos-y-chacras-san-jose`;
 export const revalidate = 86400; // 24 horas ISR
 
 export const metadata: Metadata = {
-  title: 'Terrenos, Solares, Chacras y Campos en Venta en San José | Montaño',
+  title: 'Terrenos y Chacras en San José',
   description:
-    'Venta de terrenos, solares, chacras y campos en San José de Mayo, Parquización Arroyo Mallada, Chamizo, Ruta 3 y Ruta 11. Opciones con financiación directa, agua y luz con Daniel Montaño.',
+    'Venta de terrenos, solares, chacras y campos en San José de Mayo, Arroyo Mallada, Ruta 3 y Ruta 11. Asesoramiento directo con Daniel Montaño.',
   keywords: [
     'terrenos en venta san jose de mayo',
     'solares en san jose uruguay',

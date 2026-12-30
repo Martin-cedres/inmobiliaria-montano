@@ -265,7 +265,7 @@ export function buildClosureSocialCaptureCopy(
       ogBannerSubline: 'Nos quedaron inquilinos buscando • ¿Alquilás tu propiedad?',
       shareMessage: `✅ *¡OTRA PROPIEDAD ALQUILADA EN ${baseCopy.zoneLabel.toUpperCase()}!*\n\n${baseCopy.proofText}\n📌 *${baseCopy.demandText}*\n\n¿Tenés una casa, apartamento o local para alquilar?\n👉 ${shareUrl}`,
       ownerHeadline: `¡Propiedad alquilada en ${baseCopy.zoneLabel}! Tenemos inquilinos esperando`,
-      ownerBody: `Nos quedaron interesados aprobados con garantía (ANDA, CGN, aseguradoras y Círculo Policial) buscando opciones similares. ¿Tenés una propiedad para alquilar?`,
+      ownerBody: `Nos quedaron interesados aprobados con garantía formal (ANDA, CGN, Porto Seguro, SURA, Mapfre, Santander o FIDECIU) buscando opciones similares. ¿Tenés una propiedad para alquilar?`,
       ownerCtaLabel: 'Publicar para alquilar por WhatsApp',
       ownerLandingHref: '/alquilar-mi-propiedad-san-jose',
       ownerLandingLabel: 'Cómo alquilamos tu propiedad',

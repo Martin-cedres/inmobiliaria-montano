@@ -61,7 +61,7 @@ export const OwnerCaptureBanner: React.FC<OwnerCaptureBannerProps> = ({
             </h3>
 
             <p className="text-xs sm:text-sm text-purple-100 leading-relaxed max-w-xl">
-              Contamos con compradores con <strong>crédito BHU/BROU o contado</strong> e inquilinos con garantías seguras (<strong>ANDA, CGN, Porto y Convenio Círculo Policial</strong>). Asesoramiento notarial con escribana de confianza o tu propio escribano.
+              Contamos con compradores con <strong>crédito BHU/BROU o contado</strong> e inquilinos con garantías formales (<strong>ANDA, CGN, Porto Seguro, SURA, Mapfre, Santander o FIDECIU</strong>), además de convenio con el Círculo Policial de San José (10% de descuento en honorarios de alquiler para socios). Asesoramiento notarial con escribana de confianza o tu propio escribano.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs text-purple-200">
@@ -136,7 +136,7 @@ export const OwnerCaptureBanner: React.FC<OwnerCaptureBannerProps> = ({
             </h2>
 
             <p className="text-sm sm:text-base text-purple-100 font-normal leading-relaxed max-w-2xl">
-              Contamos con demanda real de compradores con <strong>crédito BHU/BROU o contado</strong> e inquilinos calificados con garantías seguras (<strong>ANDA, CGN, Porto y Convenio Círculo Policial</strong>) buscando casas, apartamentos, terrenos, chacras y locales.
+              Contamos con demanda real de compradores con <strong>crédito BHU/BROU o contado</strong> e inquilinos calificados con garantías formales (<strong>ANDA, CGN, Porto Seguro, SURA, Mapfre, Santander o FIDECIU</strong>) y convenio con el Círculo Policial de San José (10% de descuento en honorarios de alquiler para socios), buscando casas, apartamentos, terrenos, chacras y locales.
             </p>
 
             {/* Micro-puntos de valor */}

@@ -35,9 +35,9 @@ const PAGE_URL = `${BASE_URL}/alquileres-san-jose-de-mayo`;
 export const revalidate = 86400; // 24 horas ISR
 
 export const metadata: Metadata = {
-  title: 'Alquileres en San José de Mayo: Casas, Apartamentos y Locales | Inmobiliaria Montaño',
+  title: 'Alquileres en San José de Mayo',
   description:
-    'Casas y apartamentos para alquilar en San José de Mayo. Opciones con garantía (ANDA, CGN, Aseguradoras, Depósito BHU y modalidad sin garantía tradicional / LUC) y trato directo con Daniel Montaño al 092 776 715.',
+    'Casas, apartamentos y locales en alquiler en San José de Mayo. Garantías ANDA, CGN, Porto, SURA o régimen LUC. Trato directo con Daniel Montaño.',
   keywords: [
     'alquileres san jose',
     'alquileres en san jose de mayo',

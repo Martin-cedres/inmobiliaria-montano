@@ -103,11 +103,11 @@ export const OwnerLeadSection: React.FC = () => {
                 onChange={(e) => setPropertyType(e.target.value)}
                 className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-base sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#5e1754]"
               >
-                <option value="casa">🏡 Casa</option>
-                <option value="apartamento">🏢 Apartamento</option>
-                <option value="chacra">🌾 Chacra / Campo</option>
-                <option value="deposito">📦 Galpón / Depósito</option>
-                <option value="terreno">📐 Terreno / Solar</option>
+                <option value="casa">Casa</option>
+                <option value="apartamento">Apartamento</option>
+                <option value="chacra">Chacra / Campo</option>
+                <option value="deposito">Galpón / Depósito</option>
+                <option value="terreno">Terreno / Solar</option>
               </select>
             </div>
           </div>
@@ -207,17 +207,9 @@ export const OwnerLeadSection: React.FC = () => {
             </div>
 
             {/* Mobile Compact High-Converting CTA Card (< md:hidden) */}
-            <div className="md:hidden mt-6 bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 text-center space-y-3.5 shadow-2xl">
-              <div className="inline-flex items-center space-x-2 bg-amber-400/20 text-amber-300 border border-amber-400/30 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider">
-                <Search className="w-3.5 h-3.5" />
-                <span>Alta Demanda • Respuesta Inmediata</span>
-              </div>
-
-              <h3 className="text-xl font-black text-white leading-snug">
-                ¿Querés vender o alquilar tu propiedad?
-              </h3>
+            <div className="md:hidden mt-6 bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 text-center space-y-3 shadow-2xl">
               <p className="text-xs text-slate-200 leading-relaxed">
-                Contamos con alta demanda de propiedades. Recibí tu tasación y asesoramiento sin demoras.
+                Completá los datos de tu inmueble en menos de un minuto y recibí asesoramiento sin demoras.
               </p>
 
               <div className="pt-1">

@@ -156,7 +156,7 @@ export const ACTIVE_DEMAND_PROFILES: ActiveDemandProfile[] = [
     categoryTag: 'Vivienda Anual',
     title: 'Casas y Apartamentos de 1, 2 y 3 Dormitorios para Alquiler Anual',
     zones: 'San José de Mayo y alrededores',
-    backing: 'Garantías ANDA, CGN, Porto Seguro, SURA y Convenio Círculo Policial',
+    backing: 'Garantías ANDA, CGN, Porto Seguro, SURA, Mapfre, Santander o FIDECIU (y convenio 10% OFF en honorarios para socios del Círculo Policial)',
     description:
       'Alta demanda continua de inquilinos solventes con garantía aprobada buscando vivienda anual.',
     whatsappMessage:
