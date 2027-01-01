@@ -9,6 +9,18 @@ const STABLE_EDITORIAL_DATE = new Date('2026-08-20T00:00:00.000Z');
 // Fecha de actualización para landings institucionales y captación de propietarios
 const RECENT_EDITORIAL_DATE = new Date('2026-10-25T00:00:00.000Z');
 
+// Slugs con redirección permanente en next.config.ts (evita emitir URLs redirigidas en sitemap.xml)
+const REDIRECTED_PROPERTY_SLUGS = new Set<string>([
+  'venta-casa-3-dormitorios-centro-san-jose-mon832',
+  'venta-casa-3-dormitorios-centro-san-jose-mon435',
+  'venta-casa-3-dormitorios-barrio-molino-san-jose-mon344',
+  'se-precisan-propiedades-para-alquilar-san-jose-de-mayo-mon752',
+  'venta-casa-2-dormitorios-centro-san-jose-mon751',
+  'alquiler-casa-3-dormitorios-zona-molino-san-jose-mon878',
+  'venta-local-comercial-250m2-sarandi-716-san-jose-mon974',
+  'venta-propiedad-venta-de-local-y-edificio-historico-en-zona-centrica-sarandi-716-san-jose-de-mayo-san-jose-mon974',
+]);
+
 /**
  * Obtiene la fecha de modificación más reciente real a partir de un listado de inmuebles.
  * Si el conjunto está vacío, retorna la fecha editorial base sin generar timestamps falsos.
@@ -32,9 +44,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const allProperties = await getAllProperties();
 
   // Filtro defensivo: Solo incluir propiedades activas, reservadas, vendidas o alquiladas.
-  // Excluye estrictamente cualquier inmueble con estado 'retirada' o 'inactiva'.
+  // Excluye estrictamente cualquier inmueble con estado 'retirada', 'inactiva', noIndex o redirigido.
   const validProperties = allProperties.filter(
-    (p) => p.status !== 'retirada' && p.status !== 'inactiva' && !p.noIndex
+    (p) =>
+      p.status !== 'retirada' &&
+      p.status !== 'inactiva' &&
+      !p.noIndex &&
+      !REDIRECTED_PROPERTY_SLUGS.has(p.slug)
   );
 
   // Fechas reales calculadas según el inventario que alimenta cada sección
@@ -144,6 +160,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {
       url: `${baseUrl}/guia-compra-propiedad-credito-bancario-uruguay`,
       lastModified: STABLE_EDITORIAL_DATE,
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/guia-alquilar-san-jose-garantias-requisitos`,
+      lastModified: RECENT_EDITORIAL_DATE,
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/guia-barrios-zonas-san-jose`,
+      lastModified: RECENT_EDITORIAL_DATE,
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/guia-comprar-terrenos-chacras-san-jose`,
+      lastModified: RECENT_EDITORIAL_DATE,
       changeFrequency: 'monthly',
       priority: 0.85,
     },

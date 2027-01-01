@@ -2,11 +2,16 @@ import { Property } from '@/types/property';
 import { Metadata } from 'next';
 import { buildOrganizationReviewsAndDemandsSchema } from '@/data/reviewsAndDemands';
 import {
+  SITE_BASE_URL,
+  SITE_NAP,
+  SITE_SOCIAL_LINKS,
+} from '@/lib/constants/site-data';
+import {
   buildClosureSocialCaptureCopy,
   isClosedOrReservedStatus,
 } from '@/components/admin/flyer-templates/closurePresets';
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.inmobiliariamontano.uy';
+const BASE_URL = SITE_BASE_URL;
 
 /**
  * Mapea una propiedad a su página pilar SEO correspondiente para enlazado interno y migas de pan.
@@ -651,26 +656,25 @@ export function generatePropertyGraphSchema(property: Property) {
     {
       '@type': ['RealEstateAgent', 'LocalBusiness'],
       '@id': `${BASE_URL}/#organization`,
-      name: 'Inmobiliaria Montaño',
-      alternateName: 'Inmobiliaria Daniel Montaño',
+      name: SITE_NAP.brandName,
+      alternateName: SITE_NAP.alternateName,
       url: `${BASE_URL}/`,
       logo: `${BASE_URL}/logo.png`,
       image: `${BASE_URL}/og-logo.png`,
-      telephone: '+59892776715',
-      email: 'contacto@inmobiliariamontano.uy',
+      telephone: SITE_NAP.phoneE164,
+      email: SITE_NAP.email,
       contactPoint: {
         '@type': 'ContactPoint',
-        telephone: '+59892776715',
+        telephone: SITE_NAP.phoneE164,
         contactType: 'customer service',
-        email: 'contacto@inmobiliariamontano.uy',
-        areaServed: 'UY',
+        email: SITE_NAP.email,
+        areaServed: SITE_NAP.countryCode,
         availableLanguage: ['es', 'Spanish'],
       },
-      hasMap: 'https://share.google/6I1gbffV5ZTS5heXV',
+      hasMap: SITE_SOCIAL_LINKS.googleMapsShort,
       sameAs: [
-        'https://www.facebook.com/montanioinmobiliaria/',
-        'https://www.instagram.com/propiedadesmontana1',
-        'https://www.google.com/maps/place/?q=place_id:ChIJgU0vgPl3oZURSNT4x7Lw3fE',
+        SITE_SOCIAL_LINKS.facebook,
+        SITE_SOCIAL_LINKS.googleMaps,
       ],
       knowsAbout: [
         'Tasaciones Inmobiliarias Rápidas en 24-48 horas en San José de Mayo',
@@ -820,26 +824,25 @@ export function generateSiteGraphSchema() {
       {
         '@type': ['RealEstateAgent', 'LocalBusiness'],
         '@id': `${BASE_URL}/#organization`,
-        name: 'Inmobiliaria Montaño',
-        alternateName: 'Inmobiliaria Daniel Montaño',
+        name: SITE_NAP.brandName,
+        alternateName: SITE_NAP.alternateName,
         url: `${BASE_URL}/`,
         logo: `${BASE_URL}/logo.png`,
         image: `${BASE_URL}/og-logo.png`,
-        telephone: '+59892776715',
-        email: 'contacto@inmobiliariamontano.uy',
+        telephone: SITE_NAP.phoneE164,
+        email: SITE_NAP.email,
         contactPoint: {
           '@type': 'ContactPoint',
-          telephone: '+59892776715',
+          telephone: SITE_NAP.phoneE164,
           contactType: 'customer service',
-          email: 'contacto@inmobiliariamontano.uy',
-          areaServed: 'UY',
+          email: SITE_NAP.email,
+          areaServed: SITE_NAP.countryCode,
           availableLanguage: ['es', 'Spanish'],
         },
-        hasMap: 'https://share.google/6I1gbffV5ZTS5heXV',
+        hasMap: SITE_SOCIAL_LINKS.googleMapsShort,
         sameAs: [
-          'https://www.facebook.com/montanioinmobiliaria/',
-          'https://www.instagram.com/propiedadesmontana1',
-          'https://www.google.com/maps/place/?q=place_id:ChIJgU0vgPl3oZURSNT4x7Lw3fE',
+          SITE_SOCIAL_LINKS.facebook,
+          SITE_SOCIAL_LINKS.googleMaps,
         ],
         knowsAbout: [
           'Tasaciones Inmobiliarias Rápidas en 24-48 horas en San José de Mayo',

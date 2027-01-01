@@ -82,7 +82,7 @@ export default async function EstadisticasInmobiliariasPage() {
           'Precios y valores de referencia del inventario verificado en San José, Uruguay.',
         url: PAGE_URL,
         dateModified: report.lastUpdatedDate.toISOString(),
-        creator: { '@id': `${BASE_URL}/#agent` },
+        creator: { '@id': `${BASE_URL}/#organization` },
       },
     ],
   };

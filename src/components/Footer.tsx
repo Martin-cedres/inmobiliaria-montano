@@ -285,6 +285,27 @@ export const Footer: React.FC<FooterProps> = () => {
             </Link>
             <span className="text-purple-400/40 hidden sm:inline">•</span>
             <Link prefetch={false}
+              href="/guia-alquilar-san-jose-garantias-requisitos"
+              className="hover:text-[#E85D04] transition-colors font-medium"
+            >
+              Guía de Alquileres y Garantías
+            </Link>
+            <span className="text-purple-400/40 hidden sm:inline">•</span>
+            <Link prefetch={false}
+              href="/guia-barrios-zonas-san-jose"
+              className="hover:text-[#E85D04] transition-colors font-medium"
+            >
+              Guía de Barrios y Zonas
+            </Link>
+            <span className="text-purple-400/40 hidden sm:inline">•</span>
+            <Link prefetch={false}
+              href="/guia-comprar-terrenos-chacras-san-jose"
+              className="hover:text-[#E85D04] transition-colors font-medium"
+            >
+              Guía de Terrenos y Chacras
+            </Link>
+            <span className="text-purple-400/40 hidden sm:inline">•</span>
+            <Link prefetch={false}
               href="/estadisticas-inmobiliarias-san-jose"
               className="hover:text-[#E85D04] transition-colors font-medium"
             >

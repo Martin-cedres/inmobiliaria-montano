@@ -118,7 +118,7 @@ export default function GuiaTasacionPage() {
         },
         publisher: {
           '@type': 'RealEstateAgent',
-          '@id': `${BASE_URL}/#agent`,
+          '@id': `${BASE_URL}/#organization`,
           name: 'Inmobiliaria Montaño',
         },
         mainEntityOfPage: PAGE_URL,
@@ -274,6 +274,35 @@ export default function GuiaTasacionPage() {
               </p>
             </div>
           </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs mt-4">
+            <table className="w-full text-left border-collapse text-xs sm:text-sm min-w-[580px]">
+              <thead className="bg-[#5E1754] text-white">
+                <tr>
+                  <th scope="col" className="py-3 px-4 font-extrabold">Concepto</th>
+                  <th scope="col" className="py-3 px-4 font-extrabold">Cómo se determina</th>
+                  <th scope="col" className="py-3 px-4 font-extrabold">Uso principal</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200">
+                <tr>
+                  <th scope="row" className="py-3 px-4 font-bold text-slate-900">Valor de tasación (ACM)</th>
+                  <td className="py-3 px-4">Operaciones reales comparables en San José, estado y documentación</td>
+                  <td className="py-3 px-4">Fijar un precio competitivo y reducir plazos de venta</td>
+                </tr>
+                <tr className="bg-slate-50/70">
+                  <th scope="row" className="py-3 px-4 font-bold text-slate-900">Precio de publicación</th>
+                  <td className="py-3 px-4">Expectativa del propietario más margen eventual de negociación</td>
+                  <td className="py-3 px-4">Valor inicial visible en portales y clasificados</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="py-3 px-4 font-bold text-slate-900">Valor catastral</th>
+                  <td className="py-3 px-4">Aforo fiscal fijado por Catastro / Intendencia de San José</td>
+                  <td className="py-3 px-4">Base de cálculo de Contribución Inmobiliaria e ITP (2%)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
         {/* 2. Factores Determinantes */}
@@ -307,6 +336,45 @@ export default function GuiaTasacionPage() {
               <p>
                 El metro cuadrado cubierto tiene un valor de reposición constructiva muy superior al metro cuadrado de terreno libre. En solares amplios, se tasa el valor del solar base más la mejora edilicia.
               </p>
+            </div>
+
+            <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs mt-2">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm min-w-[580px]">
+                <thead className="bg-slate-900 text-white">
+                  <tr>
+                    <th scope="col" className="py-3 px-4 font-extrabold">Documento / Factor</th>
+                    <th scope="col" className="py-3 px-4 font-extrabold">Dónde se verifica</th>
+                    <th scope="col" className="py-3 px-4 font-extrabold">Impacto en la tasación</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200">
+                  <tr>
+                    <th scope="row" className="py-3 px-4 font-bold text-slate-900">Número de Padrón</th>
+                    <td className="py-3 px-4">Dirección Nacional de Catastro / recibos</td>
+                    <td className="py-3 px-4">Identificación exacta y superficie registrada</td>
+                  </tr>
+                  <tr className="bg-slate-50/70">
+                    <th scope="row" className="py-3 px-4 font-bold text-slate-900">Plano de mensura</th>
+                    <td className="py-3 px-4">Catastro / documentación del propietario</td>
+                    <td className="py-3 px-4">Clave para aptitud bancaria (BHU y privados)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="py-3 px-4 font-bold text-slate-900">Contribución Inmobiliaria</th>
+                    <td className="py-3 px-4">Intendencia de San José</td>
+                    <td className="py-3 px-4">Confirma ausencia de deudas fiscales previas</td>
+                  </tr>
+                  <tr className="bg-slate-50/70">
+                    <th scope="row" className="py-3 px-4 font-bold text-slate-900">Regularización BPS</th>
+                    <td className="py-3 px-4">Banco de Previsión Social (reformas)</td>
+                    <td className="py-3 px-4">Evita observaciones en créditos hipotecarios</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="py-3 px-4 font-bold text-slate-900">Ubicación y servicios</th>
+                    <td className="py-3 px-4">Relevamiento presencial en San José</td>
+                    <td className="py-3 px-4">Saneamiento, asfalto, orientación y demanda local</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
 
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">

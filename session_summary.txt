@@ -1636,3 +1636,57 @@
   - `src/app/alquilar-mi-propiedad-san-jose/page.tsx` (convertida a `async` con ISR `revalidate = 86400`, `defaultOperation="alquiler"`, CTA `#formulario-alquiler`).
 - Verificación: `npx tsc --noEmit` OK (0 errores) y `npm run build` OK (95/95 páginas generadas; ambas landings de captación quedaron con ISR `1d`). Sin `git push` ni despliegue.
 - Deploy a producción autorizado explícitamente por el usuario: commit y `git push origin main` para desplegar Fase 1 y Bloque A Parte 1 en Vercel.
+
+=== Sesión 2027-01-01 — Optimización Integral SEO + GEO (Skills posicionamiento-ia-geo & crecimiento-ventas-seo-geo) ===
+- **Auditoría Fase 0 en producción (`auditar-seo-geo.js`):** detectada falta de `msvalidate.01` / GSC meta env, ausencia de `<table>` HTML citable en Home, bots faltantes en `robots.txt`, bloqueo externo en **Cloudflare Managed robots.txt** (antepone `Disallow: /` para `GPTBot`, `ClaudeBot`, `Google-Extended`, etc.), SSR oculto en FAQs y catálogo, contradicciones de Facebook/Instagram y `@id` desconectados (`#agent` vs `#organization`), rewrites rotos (`/about`, `/privacy`) y enlazado interno truncado.
+- **Fuente Única de Verdad:** creado `src/lib/constants/site-data.ts` centralizando `SITE_BASE_URL`, `SITE_NAP`, `SITE_SOCIAL_LINKS`, `SITE_COMMERCIAL_DATA`, `GEO_GUIDES` y `buildMarketReferenceRows(properties)` (rangos derivados 100% del inventario real).
+- **SEO Técnico y Schema Graph Unificado:**
+  - `src/app/layout.tsx`: directivas `max-snippet:-1`, `max-image-preview:large`, `max-video-preview:-1` en `robots` global y soporte condicional de `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` y `NEXT_PUBLIC_BING_SITE_VERIFICATION` (`msvalidate.01`).
+  - `src/app/robots.txt/route.ts`: 20 bloques explícitos `Allow: /` incluyendo `Googlebot-Image`, `bingbot`, `OAI-SearchBot`, `GPTBot`, `ChatGPT-User`, `PerplexityBot`, `Perplexity-User`, `ClaudeBot`, `Claude-SearchBot`, `Claude-User`, `DuckAssistBot`, `Applebot`, `Applebot-Extended`, `Meta-ExternalAgent`, etc.
+  - `next.config.ts`: `X-Robots-Tag: noindex, follow` en endpoints markdown/llms/agent/openapi; `/about` redirigido 308 a `/inmobiliaria-san-jose` y eliminados rewrites rotos (`/sobre-nosotros`, `/politica-de-privacidad`).
+  - `src/components/seo/RealEstateAgentJsonLd.tsx` y `src/utils/seo.ts`: unificados contra `site-data.ts` emitiendo `@graph` con `#organization`, `#daniel-montano` y `#website`.
+  - Corregido `#agent` → `#organization` en `estadisticas-inmobiliarias-san-jose`, `guia-tasacion-inmobiliaria-san-jose` y `guia-compra-propiedad-credito-bancario-uruguay`. Corregida URL de Facebook en `SocialPublisherModal.tsx`.
+- **SSR Abierto y Arquitectura Citable:**
+  - `src/components/ui/FaqAccordion.tsx`: refactorizado a `<details>/<summary>` nativos para exponer el 100% de respuestas en HTML SSR crudo.
+  - `src/components/CatalogSection.tsx`: `visibleCount` inicial subido de 6 a 24 (21/21 fichas en SSR) usando `contentVisibility: 'auto'` desde la tarjeta 7.
+  - `src/components/HeroSearch.tsx`: añadido `<nav>` rastreable con `<Link>` hacia los 5 verticales clave.
+  - `src/components/seo/AiOverviewMagnetSection.tsx`: añadida tabla HTML real (`<table><thead><tbody>`) alimentada por `buildMarketReferenceRows(properties)`.
+  - `src/app/page.tsx`: añadida sección de 5 Preguntas Frecuentes en SSR + JSON-LD `FAQPage`.
+  - `src/components/seo/DepartmentInterlinking.tsx`: eliminado `.slice(0, 6)` y reorganizado en *Catálogos y Servicios Comerciales* + *Guías Inmobiliarias & Observatorio de San José*.
+- **Capa Agéntica y Markdown:**
+  - Actualizados `src/app/llms.txt/route.ts` y `src/app/llms-full.txt/route.ts` consumiendo `site-data.ts` (Facebook/Instagram unificados, rangos dinámicos, 5 guías GEO, `X-Robots-Tag: noindex, follow`, `Vary: Accept`).
+  - Creado `src/app/api/agent/markdown-router/route.ts` y actualizado `src/middleware.ts` para negociar `Accept: text/markdown` en 15 landings/guías adicionales.
+- **5 Guías GEO Answer-First (con >= 2 tablas HTML reales, `<details>` y JSON-LD completo):**
+  - Mejoradas `guia-tasacion-inmobiliaria-san-jose` y `guia-compra-propiedad-credito-bancario-uruguay`.
+  - Creadas `guia-alquilar-san-jose-garantias-requisitos`, `guia-barrios-zonas-san-jose` y `guia-comprar-terrenos-chacras-san-jose`.
+  - Registradas en `src/app/sitemap.ts`, `src/components/Footer.tsx`, `DepartmentInterlinking.tsx`, `llms*.txt`, `markdown-router` y `middleware.ts`.
+- **IndexNow:** creados `scripts/ping-indexnow.js` (soporta `--dry-run`, args o `sitemap.xml`) y `src/app/api/admin/indexnow/route.ts` (`POST` protegido).
+- **Verificación local (`localhost:3000`, SIN `git push` ni deploy):**
+  - `npx tsc --noEmit` → exit 0.
+  - `npm run build` → exit 0 (100/100 páginas estáticas).
+  - `auditar-seo-geo.js http://localhost:3000` → 12/14 `[OK]` (15/15 bots IA, JSON-LD `RealEstateAgent, LocalBusiness, Person, WebSite, ItemList, FAQPage`, tabla HTML citable, `Accept: text/markdown`, `llms*.txt`, `/.well-known/*`).
+  - Checks automatizados: Home (1 tabla, 5 `<details>`, 21 links de propiedades, Hero `<nav>`), 5 guías (HTTP 200, 2 tablas c/u, `Accept: text/markdown` 200, `#organization` sin `#agent`), `/llms*.txt` sin URL vieja de Facebook, `/sitemap.xml` (40/40 URLs únicas, 0 duplicados), `/about` → 308 `/inmobiliaria-san-jose`, `ping-indexnow.js --dry-run` OK.
+- **Pendientes externos (cuando se decida desplegar):** desactivar Cloudflare Managed robots.txt que bloquea bots de IA en producción; cargar `NEXT_PUBLIC_BING_SITE_VERIFICATION` / `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` y sincronizar Bing Places con Google Business Profile; correr `node scripts/ping-indexnow.js` post-deploy.
+- **Corrección de identidad social:** eliminada toda referencia a `propiedadesmontana1` (cuenta de Instagram perteneciente a otra inmobiliaria) de `src/lib/constants/site-data.ts`, `src/components/seo/RealEstateAgentJsonLd.tsx`, `src/utils/seo.ts`, `src/app/llms.txt/route.ts`, `src/app/llms-full.txt/route.ts` y `src/app/api/agent/markdown-router/route.ts`.
+
+=== Sesión 2027-01-01 (Parte 2) — Ajustes y Auditoría Externa en Navegador ===
+- **Cloudflare (`dash.cloudflare.com` — zona `inmobiliariamontano.uy`):**
+  - Desactivado **Enable Bot Preference Sync** (*Managed robots.txt*) en AI Crawl Control → Preferences.
+  - En Security → Settings → Bot traffic → AI Crawler and Agent access policies: *Training* cambiado de `Disallow` → `Allow (do not block)` y *Agents* cambiado de `Block on pages with ads` → `Allow (do not block)`; *Search* y *Personal Agents* verificados en `Allow (do not block)`.
+  - 36/36 interruptores *Block Crawler* en AI Crawl Control → Security verificados en `OFF`. Bot Fight Mode, AI Labyrinth y Precursor en `OFF`. WAF: 0 reglas bloqueando bots de IA.
+  - **Verificado en vivo:** `https://www.inmobiliariamontano.uy/robots.txt` ya devuelve el archivo limpio del sitio (`HAS_CF_MANAGED=False`, 3483 bytes).
+- **Google Search Console (`sc-domain:inmobiliariamontano.uy`):**
+  - Verificado por DNS; IA generativa = `Incluir`; `robots.txt` válido; `sitemap.xml` en estado **Correcto** (41 páginas descubiertas).
+  - Rendimiento últimos 3 meses: **712 clics**, **8.810 impresiones**, CTR **8,1%**, posición media **8,4**.
+  - Indexación: **40 indexadas**, **55 sin indexar** (0 Soft 404, 0 errores 5xx, 7 `404`, 7 bloqueadas por robots.txt, 17 rastreadas sin indexar, 3 descubiertas sin indexar).
+  - Hallazgo local: `mon832`, `mon435` y `mon752` figuran en `src/db/properties.json` (revisar estado en DB prod si siguen dando 404); `mon344` ya no está en el JSON local. Oportunidad CTR: `/guia-compra-propiedad-credito-bancario-uruguay` (1.006 impresiones / 13 clics).
+- **Bing Webmaster Tools:**
+  - `https://inmobiliariamontano.uy/` importado y verificado automáticamente desde GSC (Bing no requiere ni genera `msvalidate.01`).
+  - Reenviado `https://www.inmobiliariamontano.uy/sitemap.xml` (estado `Processing`, rastreo previo `Success` con 41 URLs).
+- **Bing Places for Business:**
+  - Ficha **Inmobiliaria Montaño** (`Calle 25 de mayo N° 338, San José de Mayo`, `092 776 715`, `https://www.inmobiliariamontano.uy/`) ya sincronizada con Google (`Sincronizado con Google · hace 3 días`), verificación finalizada y en **Publicación pendiente** (ETA 7–12 días). No se editó ningún campo manualmente para conservar la sincronización.
+- **Sin `git push` ni deploy a Vercel** (se mantiene la directiva de `AGENTS.md`).
+- **Fixes 404 GSC + CTR Guía Crédito Bancario:**
+  - `next.config.ts`: agregadas 5 redirecciones permanentes (`mon832`, `mon435`, `mon344` → `/casas-en-venta-san-jose-de-mayo`, `mon435.md` → `/propiedades/venta/llms.txt`, `mon752` → `/alquilar-mi-propiedad-san-jose`).
+  - `src/app/sitemap.ts`: añadido `REDIRECTED_PROPERTY_SLUGS` para no emitir URLs redirigidas en `sitemap.xml`.
+  - `src/app/guia-compra-propiedad-credito-bancario-uruguay/page.tsx`: optimizados `title`, `description`, `openGraph`, `twitter`, `dateModified` (`2026-10-25`) y añadido bloque CTA superior hacia `/casas-aptas-para-banco-san-jose` y WhatsApp.

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Building2, ShieldCheck, CheckCircle2, ArrowRight, MapPin, Calculator, Key, Landmark, Warehouse, Trees } from 'lucide-react';
 import { Property } from '@/types/property';
 import { GOOGLE_MAPS_STATS } from '@/data/reviewsAndDemands';
+import { buildMarketReferenceRows } from '@/lib/constants/site-data';
 
 interface AiOverviewMagnetSectionProps {
   properties: Property[];
@@ -19,6 +20,7 @@ export function AiOverviewMagnetSection({
   const terrenosCount = properties.filter((p) => p.category === 'terreno').length;
   const chacrasCount = properties.filter((p) => p.category === 'chacra' || (p.category as string) === 'campo').length;
   const localesCount = properties.filter((p) => p.category === 'local' || p.category === 'deposito').length;
+  const marketRows = buildMarketReferenceRows(properties);
 
   const formatCategorySummary = (label: string, count: number) =>
     count >= 4 ? `${label} (${count})` : `${label} (alta rotación y demanda activa)`;
@@ -153,7 +155,65 @@ export function AiOverviewMagnetSection({
           </div>
         </dl>
 
-        {/* Hub de Enlazado Interno Semántico hacia los 7 Frentes Comerciales Clave */}
+        {/* Tabla HTML Citable (SSR puro) para Google AI Overviews, ChatGPT, Perplexity y Claude */}
+        <div className="space-y-3 pt-2">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <h3 className="font-black text-slate-900 text-sm sm:text-base">
+                Resumen de Servicios, Garantías y Mercado en San José de Mayo
+              </h3>
+              <p className="text-xs text-slate-600">
+                Rangos calculados exclusivamente sobre inmuebles verificados en la cartera activa de Inmobiliaria Montaño.
+              </p>
+            </div>
+            <Link
+              prefetch={false}
+              href="/estadisticas-inmobiliarias-san-jose"
+              className="text-xs font-extrabold text-[#5E1754] hover:text-[#E85D04] transition-colors whitespace-nowrap"
+            >
+              Ver observatorio de precios →
+            </Link>
+          </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-slate-200/90 bg-white shadow-2xs">
+            <table className="w-full text-left border-collapse text-xs sm:text-sm min-w-[640px]">
+              <thead className="bg-[#5E1754] text-white">
+                <tr>
+                  <th scope="col" className="py-3 px-4 font-extrabold">Categoría / Servicio</th>
+                  <th scope="col" className="py-3 px-4 font-extrabold">Referencia actual en San José</th>
+                  <th scope="col" className="py-3 px-4 font-extrabold">Detalle clave y respaldo</th>
+                  <th scope="col" className="py-3 px-4 font-extrabold text-right">Acceso directo</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200/80">
+                {marketRows.map((row) => (
+                  <tr key={row.id} className="hover:bg-purple-50/40 transition-colors">
+                    <th scope="row" className="py-3 px-4 font-bold text-slate-900 whitespace-nowrap">
+                      {row.label}
+                    </th>
+                    <td className="py-3 px-4 font-semibold text-[#5E1754]">
+                      {row.reference}
+                    </td>
+                    <td className="py-3 px-4 text-slate-600 leading-snug">
+                      {row.detail}
+                    </td>
+                    <td className="py-3 px-4 text-right whitespace-nowrap">
+                      <Link
+                        prefetch={false}
+                        href={row.href}
+                        className="inline-flex items-center font-extrabold text-[#E85D04] hover:text-[#5E1754] transition-colors"
+                      >
+                        {row.linkLabel} →
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* Hub de Enlazado Interno Semántico hacia los Frentes Comerciales Clave */}
         <div className="space-y-3 pt-2">
           <div className="flex items-center justify-between">
             <h3 className="font-black text-slate-900 text-sm sm:text-base">

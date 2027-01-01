@@ -65,8 +65,38 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/about',
+        destination: '/inmobiliaria-san-jose',
+        permanent: true,
+      },
+      {
         source: '/propiedad/venta-propiedad-venta-de-local-y-edificio-historico-en-zona-centrica-sarandi-716-san-jose-de-mayo-san-jose-mon974',
         destination: '/propiedades-san-jose',
+        permanent: true,
+      },
+      {
+        source: '/propiedad/venta-casa-3-dormitorios-centro-san-jose-mon832',
+        destination: '/casas-en-venta-san-jose-de-mayo',
+        permanent: true,
+      },
+      {
+        source: '/propiedad/venta-casa-3-dormitorios-centro-san-jose-mon435',
+        destination: '/casas-en-venta-san-jose-de-mayo',
+        permanent: true,
+      },
+      {
+        source: '/propiedad/venta-casa-3-dormitorios-centro-san-jose-mon435.md',
+        destination: '/propiedades/venta/llms.txt',
+        permanent: true,
+      },
+      {
+        source: '/propiedad/venta-casa-3-dormitorios-barrio-molino-san-jose-mon344',
+        destination: '/casas-en-venta-san-jose-de-mayo',
+        permanent: true,
+      },
+      {
+        source: '/propiedad/se-precisan-propiedades-para-alquilar-san-jose-de-mayo-mon752',
+        destination: '/alquilar-mi-propiedad-san-jose',
         permanent: true,
       },
     ];
@@ -116,14 +146,6 @@ const nextConfig: NextConfig = {
       {
         source: '/openapi.json',
         destination: '/api/openapi',
-      },
-      {
-        source: '/about',
-        destination: '/sobre-nosotros',
-      },
-      {
-        source: '/privacy',
-        destination: '/politica-de-privacidad',
       },
     ];
   },
@@ -178,35 +200,39 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/propiedad/:slug.md',
-        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }],
       },
       {
         source: '/api/markdown/:path*',
-        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }],
+      },
+      {
+        source: '/api/agent/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }],
       },
       {
         source: '/llms.txt',
-        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }],
       },
       {
         source: '/llms-full.txt',
-        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }],
       },
       {
         source: '/propiedades/llms.txt',
-        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }],
       },
       {
         source: '/propiedades/:operation/llms.txt',
-        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }],
       },
       {
         source: '/auth.md',
-        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }],
       },
       {
         source: '/openapi.json',
-        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }],
       },
     ];
   },

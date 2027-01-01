@@ -57,12 +57,12 @@ export function CatalogSection({ initialProperties }: CatalogSectionProps) {
   const [viewMode, setViewMode] = useState<'grid' | 'map'>('grid');
   const [activePropertyId, setActivePropertyId] = useState<string | null>(null);
   const [isFooterVisible, setIsFooterVisible] = useState(false);
-  const [visibleCount, setVisibleCount] = useState(6);
+  const [visibleCount, setVisibleCount] = useState(24);
   const loadMoreRef = React.useRef<HTMLDivElement | null>(null);
 
-  // Reiniciar conteo visible al cambiar de categoría
+  // Reiniciar conteo visible al cambiar de categoría (mantiene catálogo completo en SSR sin ocultar fichas a bots)
   useEffect(() => {
-    setVisibleCount(6);
+    setVisibleCount(24);
   }, [selectedCategory]);
 
   // Centinela de carga progresiva sin layout shift
@@ -202,11 +202,22 @@ export function CatalogSection({ initialProperties }: CatalogSectionProps) {
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
                 {filteredProperties.slice(0, visibleCount).map((property, index) => (
-                  <PropertyCard
+                  <div
                     key={property.id}
-                    property={property}
-                    index={index}
-                  />
+                    style={
+                      index >= 6
+                        ? {
+                            contentVisibility: 'auto',
+                            containIntrinsicSize: '0 440px',
+                          }
+                        : undefined
+                    }
+                  >
+                    <PropertyCard
+                      property={property}
+                      index={index}
+                    />
+                  </div>
                 ))}
               </div>
 

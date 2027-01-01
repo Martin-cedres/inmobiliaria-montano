@@ -1,6 +1,4 @@
-'use client';
-
-import React, { useState } from 'react';
+import React from 'react';
 import { ChevronDown, HelpCircle } from 'lucide-react';
 
 export interface FaqItem {
@@ -14,17 +12,16 @@ interface FaqAccordionProps {
   subtitle?: string;
 }
 
+/**
+ * Acordeón semántico basado en HTML nativo <details>/<summary> para que el 100%
+ * de las preguntas y respuestas estén presentes en el HTML SSR crudo
+ * (legibles por Googlebot, OAI-SearchBot, PerplexityBot y ClaudeBot sin ejecutar JS).
+ */
 export function FaqAccordion({
   items,
   title = 'Preguntas Frecuentes sobre la Compra de Casas en San José',
   subtitle = 'Resolvemos las consultas más habituales sobre documentación, créditos y procesos de compra.',
 }: FaqAccordionProps) {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
-  const toggle = (idx: number) => {
-    setOpenIndex(openIndex === idx ? null : idx);
-  };
-
   return (
     <div className="space-y-6">
       <div className="text-center max-w-2xl mx-auto space-y-2">
@@ -41,46 +38,28 @@ export function FaqAccordion({
       </div>
 
       <div className="max-w-3xl mx-auto space-y-2.5">
-        {items.map((item, idx) => {
-          const isOpen = openIndex === idx;
-
-          return (
-            <div
-              key={idx}
-              className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
-                isOpen
-                  ? 'bg-white border-[#5E1754]/30 shadow-sm ring-1 ring-[#5E1754]/10'
-                  : 'bg-white hover:bg-slate-50 border-slate-200/80 shadow-2xs'
-              }`}
-            >
-              <button
-                type="button"
-                onClick={() => toggle(idx)}
-                aria-expanded={isOpen}
-                className="w-full p-4 sm:p-5 flex items-center justify-between text-left gap-4 cursor-pointer focus:outline-none"
+        {items.map((item, idx) => (
+          <details
+            key={item.question}
+            open={idx === 0}
+            className="group rounded-2xl border bg-white hover:bg-slate-50/70 border-slate-200/80 shadow-2xs open:bg-white open:border-[#5E1754]/30 open:shadow-sm open:ring-1 open:ring-[#5E1754]/10 transition-all duration-200 overflow-hidden"
+          >
+            <summary className="list-none [&::-webkit-details-marker]:hidden w-full p-4 sm:p-5 flex items-center justify-between text-left gap-4 cursor-pointer focus:outline-none">
+              <span className="font-extrabold text-sm sm:text-base leading-snug text-slate-900 group-open:text-[#5E1754] transition-colors">
+                {item.question}
+              </span>
+              <span
+                aria-hidden="true"
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center flex-shrink-0 bg-slate-100 text-slate-500 group-hover:bg-slate-200 group-open:bg-[#5E1754] group-open:text-white group-open:rotate-180 transition-all duration-200"
               >
-                <span className={`font-extrabold text-sm sm:text-base leading-snug transition-colors ${isOpen ? 'text-[#5E1754]' : 'text-slate-900'}`}>
-                  {item.question}
-                </span>
-                <div
-                  className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-200 ${
-                    isOpen
-                      ? 'bg-[#5E1754] text-white rotate-180'
-                      : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
-                  }`}
-                >
-                  <ChevronDown className="w-4 h-4" />
-                </div>
-              </button>
-
-              {isOpen && (
-                <div className="px-4 pb-4 sm:px-5 sm:pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal border-t border-slate-100 pt-3 animate-in fade-in duration-150">
-                  {item.answer}
-                </div>
-              )}
+                <ChevronDown className="w-4 h-4" />
+              </span>
+            </summary>
+            <div className="px-4 pb-4 sm:px-5 sm:pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal border-t border-slate-100 pt-3">
+              {item.answer}
             </div>
-          );
-        })}
+          </details>
+        ))}
       </div>
     </div>
   );

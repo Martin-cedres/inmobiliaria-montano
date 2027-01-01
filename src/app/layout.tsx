@@ -28,6 +28,17 @@ export const viewport: Viewport = {
   themeColor: '#5E1754',
 };
 
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION?.trim();
+
+const verificationMetadata: Metadata['verification'] =
+  googleVerification || bingVerification
+    ? {
+        ...(googleVerification ? { google: googleVerification } : {}),
+        ...(bingVerification ? { other: { 'msvalidate.01': bingVerification } } : {}),
+      }
+    : undefined;
+
 export const metadata: Metadata = {
   title: {
     default: "Inmobiliaria Montaño | Casas y Alquileres en San José",
@@ -79,6 +90,9 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    'max-video-preview': -1,
+    'max-image-preview': 'large',
+    'max-snippet': -1,
     googleBot: {
       index: true,
       follow: true,
@@ -87,6 +101,7 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
+  ...(verificationMetadata ? { verification: verificationMetadata } : {}),
   openGraph: {
     title: "Inmobiliaria Montaño | Casas y Alquileres en San José",
     description:
@@ -125,6 +140,7 @@ export const metadata: Metadata = {
     'ai-full-manifest': `${BASE_URL}/llms-full.txt`,
     'mcp-server-card': `${BASE_URL}/.well-known/mcp/server-card.json`,
     'api-catalog': `${BASE_URL}/.well-known/api-catalog`,
+    ...(bingVerification ? { 'msvalidate.01': bingVerification } : {}),
   },
 };
 

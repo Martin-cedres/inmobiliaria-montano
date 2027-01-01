@@ -2,6 +2,24 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { verifySessionToken, AUTH_COOKIE_NAME } from '@/lib/auth';
 
+const MARKDOWN_ROUTER_PATHS = new Set([
+  '/terrenos-y-chacras-san-jose',
+  '/locales-comerciales-y-galpones-san-jose',
+  '/proyectos-y-viviendas-modulares-san-jose',
+  '/casas-aptas-para-banco-san-jose',
+  '/tasaciones-san-jose-de-mayo',
+  '/vender-propiedad-san-jose',
+  '/alquilar-mi-propiedad-san-jose',
+  '/inmobiliaria-san-jose',
+  '/inversiones-inmobiliarias-san-jose',
+  '/estadisticas-inmobiliarias-san-jose',
+  '/guia-tasacion-inmobiliaria-san-jose',
+  '/guia-compra-propiedad-credito-bancario-uruguay',
+  '/guia-alquilar-san-jose-garantias-requisitos',
+  '/guia-barrios-zonas-san-jose',
+  '/guia-comprar-terrenos-chacras-san-jose',
+]);
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const acceptHeader = request.headers.get('accept') || '';
@@ -12,28 +30,31 @@ export async function middleware(request: NextRequest) {
     pathname === '/login' ||
     pathname.startsWith('/_next') ||
     pathname.startsWith('/favicon') ||
-    request.nextUrl.searchParams.get('secret') === (process.env.REVALIDATE_SECRET_TOKEN || 'montano_revalidate_secret_2026')
+    request.nextUrl.searchParams.get('secret') ===
+      (process.env.REVALIDATE_SECRET_TOKEN || 'montano_revalidate_secret_2026')
   ) {
     return NextResponse.next();
   }
 
-  // 2. Content Negotiation para Agentes de IA (Cloudflare Markdown for Agents Spec)
-  // Si el cliente pide específicamente Accept: text/markdown
-  if (acceptHeader.includes('text/markdown')) {
+  // 2. Content Negotiation para Agentes de IA (Markdown for Agents)
+  if (acceptHeader.includes('text/markdown') && !pathname.startsWith('/api/agent/')) {
     const origin = request.nextUrl.origin;
+    const normalizedPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
     let target = '';
 
-    if (pathname === '/') {
+    if (normalizedPath === '/') {
       target = `${origin}/llms.txt`;
-    } else if (pathname.startsWith('/propiedad/')) {
-      const slug = pathname.replace('/propiedad/', '').replace(/\.md$/, '');
+    } else if (normalizedPath.startsWith('/propiedad/')) {
+      const slug = normalizedPath.replace('/propiedad/', '').replace(/\.md$/, '');
       target = `${origin}/api/markdown/propiedad/${slug}`;
-    } else if (pathname === '/propiedades-san-jose') {
+    } else if (normalizedPath === '/propiedades-san-jose') {
       target = `${origin}/propiedades/llms.txt`;
-    } else if (pathname === '/alquileres-san-jose-de-mayo') {
+    } else if (normalizedPath === '/alquileres-san-jose-de-mayo') {
       target = `${origin}/propiedades/alquiler/llms.txt`;
-    } else if (pathname === '/casas-en-venta-san-jose-de-mayo') {
+    } else if (normalizedPath === '/casas-en-venta-san-jose-de-mayo') {
       target = `${origin}/propiedades/venta/llms.txt`;
+    } else if (MARKDOWN_ROUTER_PATHS.has(normalizedPath)) {
+      target = `${origin}/api/agent/markdown-router?path=${encodeURIComponent(normalizedPath)}`;
     }
 
     if (target) {
@@ -47,22 +68,27 @@ export async function middleware(request: NextRequest) {
             'x-markdown-tokens': 'true',
             'Access-Control-Allow-Origin': '*',
             'Vary': 'Accept',
-            'Cache-Control': 'public, max-age=86400, s-maxage=86400',
+            'X-Robots-Tag': 'noindex, follow',
+            'Cache-Control': 'public, max-age=3600, s-maxage=86400',
           },
         });
       } catch {
-        // Fallback to normal flow if internal fetch fails
+        // Fallback al flujo normal si falla el fetch interno
       }
     } else {
       const knownPrefixes = [
-        '/', '/propiedad', '/propiedades', '/alquileres', '/casas-en-venta',
-        '/terrenos-y-chacras', '/locales-comerciales', '/vender-propiedad',
-        '/tasaciones', '/inmobiliaria-san-jose', '/casas-aptas', '/guia-compra',
-        '/estadisticas', '/sobre-nosotros', '/contacto', '/politica-de-privacidad',
-        '/terminos-y-condiciones', '/admin', '/api', '/.well-known', '/llms',
-        '/sitemap.xml', '/robots.txt', '/openapi.json', '/about', '/privacy'
+        '/', '/propiedad', '/propiedades', '/alquileres', '/alquilar',
+        '/casas-en-venta', '/terrenos-y-chacras', '/terrenos-en-venta',
+        '/locales-comerciales', '/proyectos-y-viviendas', '/vender-propiedad',
+        '/tasaciones', '/inmobiliaria-san-jose', '/inversiones-inmobiliarias',
+        '/casas-aptas', '/guia-compra', '/guia-tasacion', '/guia-alquilar',
+        '/guia-barrios', '/guia-comprar', '/estadisticas', '/admin', '/api',
+        '/.well-known', '/llms', '/sitemap.xml', '/robots.txt', '/openapi.json',
+        '/auth.md', '/google-catalog.xml', '/gracias', '/about',
       ];
-      const isKnown = knownPrefixes.some(p => pathname === p || pathname.startsWith(p + '/') || pathname.startsWith(p + '-'));
+      const isKnown = knownPrefixes.some(
+        (p) => normalizedPath === p || normalizedPath.startsWith(`${p}/`) || normalizedPath.startsWith(`${p}-`)
+      );
       if (!isKnown) {
         const markdown404 = `# 404 Not Found\n\nThe requested resource does not exist on Inmobiliaria Montaño.\n\n- Official LLMs Index: ${origin}/llms.txt\n- Full Knowledge Base: ${origin}/llms-full.txt\n- Property Catalog: ${origin}/propiedades-san-jose\n- XML Sitemap: ${origin}/sitemap.xml\n`;
         return new NextResponse(markdown404, {
@@ -70,6 +96,8 @@ export async function middleware(request: NextRequest) {
           headers: {
             'Content-Type': 'text/markdown; charset=utf-8',
             'Access-Control-Allow-Origin': '*',
+            'Vary': 'Accept',
+            'X-Robots-Tag': 'noindex, follow',
             'Cache-Control': 'no-cache, no-store',
           },
         });

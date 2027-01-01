@@ -547,7 +547,7 @@ export const SocialPublisherModal: React.FC<SocialPublisherModalProps> = ({
                 {activeTab === 'facebook' && (
                   <>
                     <a
-                      href="https://www.facebook.com/InmobiliariaDanielMontano"
+                      href="https://www.facebook.com/montanioinmobiliaria/"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-[#1877F2] hover:bg-[#166fe5] text-white rounded-xl text-xs sm:text-sm font-bold shadow-sm transition-all"

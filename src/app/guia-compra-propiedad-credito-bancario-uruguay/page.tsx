@@ -31,9 +31,9 @@ const PAGE_URL = `${BASE_URL}/guia-compra-propiedad-credito-bancario-uruguay`;
 export const revalidate = 86400; // 24 horas
 
 export const metadata: Metadata = {
-  title: 'Guía de Compra de Propiedades con Crédito Bancario en Uruguay',
+  title: 'Comprar Casa con Crédito Bancario en Uruguay: Requisitos, BHU y Gastos',
   description:
-    'Guía completa sobre cómo comprar un inmueble con préstamo hipotecario en Uruguay (BHU, Santander, Itaú, BBVA). Qué significa que una propiedad sea apta para banco, requisitos y costos. Por Daniel Montaño.',
+    'Financiación 70%-80% en BHU, BROU, Santander, Itaú y BBVA, gastos reales (ITP 2% + escribano) y plazos de 45-75 días. Ver casas aptas para banco en San José.',
   keywords: [
     'comprar casa credito bancario uruguay',
     'casas aptas para banco san jose',
@@ -46,9 +46,9 @@ export const metadata: Metadata = {
     canonical: PAGE_URL,
   },
   openGraph: {
-    title: 'Guía de Compra con Crédito Bancario en Uruguay — Inmobiliaria Montaño',
+    title: 'Comprar Casa con Crédito Bancario en Uruguay: Requisitos, BHU y Gastos | Inmobiliaria Montaño',
     description:
-      'Proceso, requisitos y costos para comprar una propiedad con financiamiento bancario en Uruguay.',
+      'Financiación 70%-80% en BHU, BROU, Santander, Itaú y BBVA, gastos reales (ITP 2% + escribano) y plazos de 45-75 días. Ver casas aptas para banco en San José.',
     url: PAGE_URL,
     siteName: 'Inmobiliaria Montaño',
     locale: 'es_UY',
@@ -64,8 +64,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Guía de Compra con Crédito Bancario en Uruguay — Inmobiliaria Montaño',
-    description: 'Proceso, requisitos y costos para comprar inmuebles con banco en San José y Uruguay.',
+    title: 'Comprar Casa con Crédito Bancario en Uruguay: Requisitos, BHU y Gastos',
+    description:
+      'Financiación 70%-80% en BHU, BROU, Santander, Itaú y BBVA, gastos reales (ITP 2% + escribano) y plazos de 45-75 días.',
     images: [`${BASE_URL}/og-logo.png`],
   },
 };
@@ -108,7 +109,7 @@ export default function GuiaCreditoBancarioPage() {
           'Proceso, requisitos notariales, análisis de aptitud bancaria y costos asociados para adquirir inmuebles con financiamiento hipotecario en San José y Uruguay.',
         url: PAGE_URL,
         datePublished: '2026-08-20T00:00:00.000Z',
-        dateModified: '2026-08-25T00:00:00.000Z',
+        dateModified: '2026-10-25T00:00:00.000Z',
         author: {
           '@type': 'Person',
           '@id': `${BASE_URL}/#daniel-montano`,
@@ -117,7 +118,7 @@ export default function GuiaCreditoBancarioPage() {
         },
         publisher: {
           '@type': 'RealEstateAgent',
-          '@id': `${BASE_URL}/#agent`,
+          '@id': `${BASE_URL}/#organization`,
           name: 'Inmobiliaria Montaño',
         },
         mainEntityOfPage: PAGE_URL,
@@ -202,7 +203,7 @@ export default function GuiaCreditoBancarioPage() {
             </div>
             <div className="flex items-center space-x-1.5">
               <Calendar className="w-3.5 h-3.5 text-orange-400" />
-              <span>Actualizado al 25 de agosto de 2026</span>
+              <span>Actualizado en octubre de 2026</span>
             </div>
             <div className="flex items-center space-x-1.5">
               <MapPin className="w-3.5 h-3.5 text-orange-400" />
@@ -224,6 +225,43 @@ export default function GuiaCreditoBancarioPage() {
           <p>
             En esta guía te explicamos paso a paso cómo funciona el proceso ante los bancos (BHU, Santander, Itaú, BBVA, Scotiabank), qué significa realmente que una propiedad sea "Apta para Banco" y qué gastos reales debes presupuestar.
           </p>
+        </section>
+
+        {/* Bloque CTA de Alta Conversión (CTR / Captación de Compradores con Banco) */}
+        <section
+          aria-label="Accesos directos para comprar con crédito bancario"
+          className="bg-gradient-to-r from-[#5E1754] to-[#43123C] text-white rounded-3xl p-6 sm:p-8 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-5"
+        >
+          <div className="space-y-1.5 max-w-xl">
+            <p className="text-xs font-black uppercase tracking-wider text-amber-300">
+              Casas verificadas en San José
+            </p>
+            <h2 className="text-xl sm:text-2xl font-black leading-snug">
+              ¿Ya tenés o estás tramitando un crédito hipotecario?
+            </h2>
+            <p className="text-xs sm:text-sm text-purple-100 leading-relaxed">
+              Revisá las propiedades aptas para banco disponibles hoy en San José de Mayo o consultanos tu caso sin compromiso.
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto flex-shrink-0">
+            <Link
+              href="/casas-aptas-para-banco-san-jose"
+              className="inline-flex items-center justify-center gap-2 bg-white text-[#5E1754] hover:bg-amber-50 font-black text-xs sm:text-sm px-5 py-3 rounded-xl transition-colors whitespace-nowrap"
+            >
+              <Landmark className="w-4 h-4" />
+              <span>Ver casas aptas para banco en San José</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="nofollow noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 bg-[#E85D04] hover:bg-[#d15203] text-white font-black text-xs sm:text-sm px-5 py-3 rounded-xl transition-colors whitespace-nowrap"
+            >
+              <PhoneCall className="w-4 h-4" />
+              <span>Consultar tu caso por WhatsApp 092 776 715</span>
+            </a>
+          </div>
         </section>
 
         {/* Advertencia Jurídica / Financiera Clave */}
@@ -289,14 +327,82 @@ export default function GuiaCreditoBancarioPage() {
               </p>
             </div>
           </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs mt-2">
+            <table className="w-full text-left border-collapse text-xs sm:text-sm min-w-[580px]">
+              <thead className="bg-[#5E1754] text-white">
+                <tr>
+                  <th scope="col" className="py-3 px-4 font-extrabold">Parámetro del crédito</th>
+                  <th scope="col" className="py-3 px-4 font-extrabold">Referencia habitual en Uruguay</th>
+                  <th scope="col" className="py-3 px-4 font-extrabold">Aclaración</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200">
+                <tr>
+                  <th scope="row" className="py-3 px-4 font-bold text-slate-900">Porcentaje financiado</th>
+                  <td className="py-3 px-4">70% a 80% del menor valor (precio o tasación)</td>
+                  <td className="py-3 px-4">Depende del perfil crediticio en cada banco</td>
+                </tr>
+                <tr className="bg-slate-50/70">
+                  <th scope="row" className="py-3 px-4 font-bold text-slate-900">Ahorro previo requerido</th>
+                  <td className="py-3 px-4">20% a 30% + 8% a 10% para gastos</td>
+                  <td className="py-3 px-4">Conviene contar con liquidez antes de señar</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="py-3 px-4 font-bold text-slate-900">Plazo de trámite</th>
+                  <td className="py-3 px-4">45 a 75 días hábiles</td>
+                  <td className="py-3 px-4">Incluye tasación bancaria y estudio de títulos</td>
+                </tr>
+                <tr className="bg-slate-50/70">
+                  <th scope="row" className="py-3 px-4 font-bold text-slate-900">Entidades de plaza</th>
+                  <td className="py-3 px-4">BHU, BROU, Santander, Itaú, BBVA, Scotiabank</td>
+                  <td className="py-3 px-4">Condiciones y tasas varían según la entidad</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
         {/* 2. El Proceso Paso a Paso */}
         <section className="space-y-6 text-left">
           <h2 className="text-2xl font-black text-[#5E1754] flex items-center space-x-2">
             <Percent className="w-6 h-6 text-[#E85D04]" />
-            <span>2. El Proceso de Compra con Banco en 5 Etapas</span>
+            <span>2. El Proceso de Compra con Banco en 5 Etapas y Gastos</span>
           </h2>
+
+          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs">
+            <table className="w-full text-left border-collapse text-xs sm:text-sm min-w-[560px]">
+              <thead className="bg-slate-900 text-white">
+                <tr>
+                  <th scope="col" className="py-3 px-4 font-extrabold">Concepto de gasto</th>
+                  <th scope="col" className="py-3 px-4 font-extrabold">Referencia habitual</th>
+                  <th scope="col" className="py-3 px-4 font-extrabold">Detalle</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200">
+                <tr>
+                  <th scope="row" className="py-3 px-4 font-bold text-slate-900">ITP (Trasmisiones Patrimoniales)</th>
+                  <td className="py-3 px-4">2% sobre valor catastral</td>
+                  <td className="py-3 px-4">Impuesto legal a cargo del comprador</td>
+                </tr>
+                <tr className="bg-slate-50/70">
+                  <th scope="row" className="py-3 px-4 font-bold text-slate-900">Honorarios de Escribano</th>
+                  <td className="py-3 px-4">~3% + IVA</td>
+                  <td className="py-3 px-4">Más timbres e inscripciones registrales</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="py-3 px-4 font-bold text-slate-900">Comisión Inmobiliaria</th>
+                  <td className="py-3 px-4">3% + IVA</td>
+                  <td className="py-3 px-4">Estándar habitual en compraventas en Uruguay</td>
+                </tr>
+                <tr className="bg-slate-50/70">
+                  <th scope="row" className="py-3 px-4 font-bold text-slate-900">Tasación pericial bancaria</th>
+                  <td className="py-3 px-4">~15 a 25 UR</td>
+                  <td className="py-3 px-4">Arancel del perito designado por el banco</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
           <div className="space-y-4 text-xs sm:text-sm text-slate-700">
             <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex items-start space-x-4">
