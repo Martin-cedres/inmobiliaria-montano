@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { FloatingWhatsApp } from '@/components/FloatingWhatsApp';
@@ -54,10 +55,10 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: `${SITE_BASE_URL}/og-logo.png`,
+        url: `${SITE_BASE_URL}/images/placa-propiedad-heredada-sucesion.jpg`,
         width: 1200,
-        height: 630,
-        alt: 'Vender Propiedad Heredada o en Sucesión — Inmobiliaria Montaño',
+        height: 900,
+        alt: 'Placa oficial Inmobiliaria Montaño — Venta y tasación imparcial de propiedades heredadas y en sucesión en San José',
       },
     ],
   },
@@ -66,7 +67,7 @@ export const metadata: Metadata = {
     title: 'Vender Propiedad Heredada o en Sucesión en San José',
     description:
       'Tasación real e imparcial de mercado en 24-48 hs y acompañamiento para familias y herederos en San José.',
-    images: [`${SITE_BASE_URL}/og-logo.png`],
+    images: [`${SITE_BASE_URL}/images/placa-propiedad-heredada-sucesion.jpg`],
   },
 };
 
@@ -164,56 +165,71 @@ export default function VenderSucesionPage() {
       <main className="flex-grow">
         {/* Hero Answer-First */}
         <section className="bg-gradient-to-br from-[#2D0B28] via-[#43123C] to-[#5E1754] text-white py-12 sm:py-16">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
-            <nav aria-label="Migas de pan" className="flex flex-wrap items-center gap-1.5 text-xs text-purple-200">
-              <Link href="/" className="hover:text-white">Inicio</Link>
-              <ChevronRight className="w-3.5 h-3.5" />
-              <Link href="/vender-propiedad-san-jose" className="hover:text-white">Vender mi Propiedad</Link>
-              <ChevronRight className="w-3.5 h-3.5" />
-              <span className="text-amber-300 font-semibold">Propiedades Heredadas</span>
-            </nav>
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-5">
+              <nav aria-label="Migas de pan" className="flex flex-wrap items-center gap-1.5 text-xs text-purple-200">
+                <Link href="/" className="hover:text-white">Inicio</Link>
+                <ChevronRight className="w-3.5 h-3.5" />
+                <Link href="/vender-propiedad-san-jose" className="hover:text-white">Vender mi Propiedad</Link>
+                <ChevronRight className="w-3.5 h-3.5" />
+                <span className="text-amber-300 font-semibold">Propiedades Heredadas</span>
+              </nav>
 
-            <span className="inline-flex items-center space-x-2 bg-amber-400/15 border border-amber-400/30 px-3.5 py-1 rounded-full text-xs font-bold text-amber-300">
-              <Scale className="w-3.5 h-3.5" />
-              <span>Familias y Herederos • San José, Uruguay</span>
-            </span>
+              <span className="inline-flex items-center space-x-2 bg-amber-400/15 border border-amber-400/30 px-3.5 py-1 rounded-full text-xs font-bold text-amber-300">
+                <Scale className="w-3.5 h-3.5" />
+                <span>Familias y Herederos • San José, Uruguay</span>
+              </span>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
-              Vender una Propiedad Heredada o en Sucesión en San José
-            </h1>
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
+                Vender una Propiedad Heredada o en Sucesión en San José
+              </h1>
 
-            <p className="text-sm sm:text-lg text-slate-100 leading-relaxed max-w-3xl">
-              Para vender una casa, terreno o chacra heredada en San José necesitás un valor de mercado objetivo aceptado por todos los herederos y coordinar la documentación de la sucesión con escribano. En Inmobiliaria Montaño entregamos tasación real e imparcial de mercado (comparando ventas reales de tu zona) en {SITE_COMMERCIAL_DATA.appraisalTurnaround} y trabajamos tanto con tu escribano de familia como con nuestra escribana de confianza.
-            </p>
+              <p className="text-sm sm:text-base lg:text-lg text-slate-100 leading-relaxed">
+                Para vender una casa, terreno o chacra heredada en San José necesitás un valor de mercado objetivo aceptado por todos los herederos y coordinar la documentación de la sucesión con escribano. En Inmobiliaria Montaño entregamos tasación real e imparcial de mercado (comparando ventas reales de tu zona) en {SITE_COMMERCIAL_DATA.appraisalTurnaround} y trabajamos tanto con tu escribano de familia como con nuestra escribana de confianza.
+              </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <a
-                href="#formulario-sucesion"
-                className="inline-flex items-center space-x-2 bg-[#E85D04] hover:bg-[#FF8500] text-white font-black text-xs sm:text-sm px-5 py-3 rounded-xl shadow-lg transition-all"
-              >
-                <FileCheck className="w-4 h-4" />
-                <span>Pedir Tasación para Herederos</span>
-              </a>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center space-x-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-all"
-              >
-                <PhoneCall className="w-4 h-4 text-amber-300" />
-                <span>Conversar con Daniel Montaño</span>
-              </a>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href="#formulario-sucesion"
+                  className="inline-flex items-center space-x-2 bg-[#E85D04] hover:bg-[#FF8500] text-white font-black text-xs sm:text-sm px-5 py-3 rounded-xl shadow-lg transition-all"
+                >
+                  <FileCheck className="w-4 h-4" />
+                  <span>Pedir Tasación para Herederos</span>
+                </a>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center space-x-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-all"
+                >
+                  <PhoneCall className="w-4 h-4 text-amber-300" />
+                  <span>Conversar con Daniel Montaño</span>
+                </a>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-4 text-xs text-purple-200 pt-2">
+                <span className="inline-flex items-center gap-1.5">
+                  <Calendar className="w-3.5 h-3.5 text-amber-300" />
+                  Actualizado: Enero 2027
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-amber-300" />
+                  Trato confidencial y directo
+                </span>
+              </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs text-purple-200 pt-2">
-              <span className="inline-flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-amber-300" />
-                Actualizado: Enero 2027
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-amber-300" />
-                Trato confidencial y directo
-              </span>
+            <div className="lg:col-span-5">
+              <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20">
+                <Image
+                  src="/images/placa-propiedad-heredada-sucesion.jpg"
+                  alt="Diseño de Inmobiliaria Montaño: tasación imparcial y venta de propiedades heredadas o en sucesión en San José"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 440px"
+                  priority
+                />
+              </div>
             </div>
           </div>
         </section>

@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { FloatingWhatsApp } from '@/components/FloatingWhatsApp';
@@ -53,10 +54,10 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: `${SITE_BASE_URL}/og-logo.png`,
+        url: `${SITE_BASE_URL}/images/placa-ruta1-libertad-kiyu.jpg`,
         width: 1200,
-        height: 630,
-        alt: 'Vender o Tasar Propiedad en Eje Ruta 1 San José — Inmobiliaria Montaño',
+        height: 900,
+        alt: 'Placa oficial Inmobiliaria Montaño — Vender o tasar en Ruta 1: Libertad, Ciudad del Plata y Kiyú',
       },
     ],
   },
@@ -65,7 +66,7 @@ export const metadata: Metadata = {
     title: 'Vender o Tasar en Libertad, Ciudad del Plata y Kiyú | Ruta 1',
     description:
       'Tasación real de mercado en 24-48 hs sin costo inicial al vender. Atención directa de Daniel Montaño.',
-    images: [`${SITE_BASE_URL}/og-logo.png`],
+    images: [`${SITE_BASE_URL}/images/placa-ruta1-libertad-kiyu.jpg`],
   },
 };
 
@@ -167,56 +168,71 @@ export default function VenderRuta1Page() {
       <main className="flex-grow">
         {/* Hero Answer-First */}
         <section className="bg-gradient-to-br from-[#191024] via-[#2D0B28] to-[#5E1754] text-white py-12 sm:py-16">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
-            <nav aria-label="Migas de pan" className="flex flex-wrap items-center gap-1.5 text-xs text-purple-200">
-              <Link href="/" className="hover:text-white">Inicio</Link>
-              <ChevronRight className="w-3.5 h-3.5" />
-              <Link href="/vender-propiedad-san-jose" className="hover:text-white">Vender mi Propiedad</Link>
-              <ChevronRight className="w-3.5 h-3.5" />
-              <span className="text-amber-300 font-semibold">Eje Ruta 1</span>
-            </nav>
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-5">
+              <nav aria-label="Migas de pan" className="flex flex-wrap items-center gap-1.5 text-xs text-purple-200">
+                <Link href="/" className="hover:text-white">Inicio</Link>
+                <ChevronRight className="w-3.5 h-3.5" />
+                <Link href="/vender-propiedad-san-jose" className="hover:text-white">Vender mi Propiedad</Link>
+                <ChevronRight className="w-3.5 h-3.5" />
+                <span className="text-amber-300 font-semibold">Eje Ruta 1</span>
+              </nav>
 
-            <span className="inline-flex items-center space-x-2 bg-amber-400/15 border border-amber-400/30 px-3.5 py-1 rounded-full text-xs font-bold text-amber-300">
-              <MapPin className="w-3.5 h-3.5" />
-              <span>Corredor Ruta 1 • Departamento de San José</span>
-            </span>
+              <span className="inline-flex items-center space-x-2 bg-amber-400/15 border border-amber-400/30 px-3.5 py-1 rounded-full text-xs font-bold text-amber-300">
+                <MapPin className="w-3.5 h-3.5" />
+                <span>Corredor Ruta 1 • Departamento de San José</span>
+              </span>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
-              Vender o Tasar tu Propiedad en Libertad, Ciudad del Plata y Kiyú
-            </h1>
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
+                Vender o Tasar tu Propiedad en Libertad, Ciudad del Plata y Kiyú
+              </h1>
 
-            <p className="text-sm sm:text-lg text-slate-100 leading-relaxed max-w-3xl">
-              Cubrimos todo el eje de Ruta 1 en San José —Libertad, Ciudad del Plata, Rafael Perazza, Kiyú, Puntas de Valdez y Ecilda Paullier— con <strong>tasación real de mercado (comparando ventas y oferta real de la zona) en {SITE_COMMERCIAL_DATA.appraisalTurnaround} sin costo inicial</strong>, difusión digital optimizada para Google e IA y atención directa de Daniel Montaño desde San José de Mayo.
-            </p>
+              <p className="text-sm sm:text-base lg:text-lg text-slate-100 leading-relaxed">
+                Cubrimos todo el eje de Ruta 1 en San José —Libertad, Ciudad del Plata, Rafael Perazza, Kiyú, Puntas de Valdez y Ecilda Paullier— con <strong>tasación real de mercado (comparando ventas y oferta real de la zona) en {SITE_COMMERCIAL_DATA.appraisalTurnaround} sin costo inicial</strong>, difusión digital optimizada para Google e IA y atención directa de Daniel Montaño desde San José de Mayo.
+              </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <a
-                href="#formulario-ruta1"
-                className="inline-flex items-center space-x-2 bg-[#E85D04] hover:bg-[#FF8500] text-white font-black text-xs sm:text-sm px-5 py-3 rounded-xl shadow-lg transition-all"
-              >
-                <Calculator className="w-4 h-4" />
-                <span>Pedir Tasación en Ruta 1</span>
-              </a>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center space-x-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-all"
-              >
-                <PhoneCall className="w-4 h-4 text-amber-300" />
-                <span>Hablar con Daniel por WhatsApp</span>
-              </a>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href="#formulario-ruta1"
+                  className="inline-flex items-center space-x-2 bg-[#E85D04] hover:bg-[#FF8500] text-white font-black text-xs sm:text-sm px-5 py-3 rounded-xl shadow-lg transition-all"
+                >
+                  <Calculator className="w-4 h-4" />
+                  <span>Pedir Tasación en Ruta 1</span>
+                </a>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center space-x-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-all"
+                >
+                  <PhoneCall className="w-4 h-4 text-amber-300" />
+                  <span>Hablar con Daniel por WhatsApp</span>
+                </a>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-4 text-xs text-purple-200 pt-2">
+                <span className="inline-flex items-center gap-1.5">
+                  <Calendar className="w-3.5 h-3.5 text-amber-300" />
+                  Actualizado: Enero 2027
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-amber-300" />
+                  Sin adelantos ni exclusividad abusiva
+                </span>
+              </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs text-purple-200 pt-2">
-              <span className="inline-flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-amber-300" />
-                Actualizado: Enero 2027
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-amber-300" />
-                Sin adelantos ni exclusividad abusiva
-              </span>
+            <div className="lg:col-span-5">
+              <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20">
+                <Image
+                  src="/images/placa-ruta1-libertad-kiyu.jpg"
+                  alt="Diseño de Inmobiliaria Montaño: tasación y venta en corredor Ruta 1 (Libertad, Ciudad del Plata, Kiyú, Rafael Perazza y Ecilda Paullier)"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 440px"
+                  priority
+                />
+              </div>
             </div>
           </div>
         </section>

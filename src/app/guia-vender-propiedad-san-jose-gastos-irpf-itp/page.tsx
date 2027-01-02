@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { FloatingWhatsApp } from '@/components/FloatingWhatsApp';
@@ -59,10 +60,10 @@ export const metadata: Metadata = {
     type: 'article',
     images: [
       {
-        url: `${SITE_BASE_URL}/og-logo.png`,
+        url: `${SITE_BASE_URL}/images/placa-gastos-vender-uruguay.jpg`,
         width: 1200,
-        height: 630,
-        alt: 'Guía de Gastos al Vender una Propiedad en Uruguay — Inmobiliaria Montaño',
+        height: 900,
+        alt: 'Placa oficial Inmobiliaria Montaño — Guía de gastos ITP e IRPF y calculadora al vender en Uruguay',
       },
     ],
   },
@@ -71,7 +72,7 @@ export const metadata: Metadata = {
     title: 'Gastos al Vender una Casa en Uruguay y San José: ITP, IRPF y Calculadora',
     description:
       'ITP 2%, IRPF 12% vs ficto 1,8%, exoneración por vivienda permanente y calculadora interactiva.',
-    images: [`${SITE_BASE_URL}/og-logo.png`],
+    images: [`${SITE_BASE_URL}/images/placa-gastos-vender-uruguay.jpg`],
   },
 };
 
@@ -175,56 +176,71 @@ export default function GuiaVenderGastosPage() {
       <main className="flex-grow">
         {/* Hero Answer-First */}
         <section className="bg-gradient-to-br from-[#191024] via-[#2D0B28] to-[#5E1754] text-white py-12 sm:py-16">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
-            <nav aria-label="Migas de pan" className="flex flex-wrap items-center gap-1.5 text-xs text-purple-200">
-              <Link href="/" className="hover:text-white">Inicio</Link>
-              <ChevronRight className="w-3.5 h-3.5" />
-              <Link href="/vender-propiedad-san-jose" className="hover:text-white">Vender mi Propiedad</Link>
-              <ChevronRight className="w-3.5 h-3.5" />
-              <span className="text-amber-300 font-semibold">Gastos ITP e IRPF</span>
-            </nav>
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-5">
+              <nav aria-label="Migas de pan" className="flex flex-wrap items-center gap-1.5 text-xs text-purple-200">
+                <Link href="/" className="hover:text-white">Inicio</Link>
+                <ChevronRight className="w-3.5 h-3.5" />
+                <Link href="/vender-propiedad-san-jose" className="hover:text-white">Vender mi Propiedad</Link>
+                <ChevronRight className="w-3.5 h-3.5" />
+                <span className="text-amber-300 font-semibold">Gastos ITP e IRPF</span>
+              </nav>
 
-            <span className="inline-flex items-center space-x-2 bg-white/10 border border-white/15 px-3.5 py-1 rounded-full text-xs font-bold text-amber-300">
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>Guía para Propietarios Vendedores • Uruguay</span>
-            </span>
+              <span className="inline-flex items-center space-x-2 bg-white/10 border border-white/15 px-3.5 py-1 rounded-full text-xs font-bold text-amber-300">
+                <BookOpen className="w-3.5 h-3.5" />
+                <span>Guía para Propietarios Vendedores • Uruguay</span>
+              </span>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
-              Gastos al Vender una Casa en Uruguay y San José: ITP, IRPF y Calculadora
-            </h1>
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
+                Gastos al Vender una Casa en Uruguay y San José: ITP, IRPF y Calculadora
+              </h1>
 
-            <p className="text-sm sm:text-lg text-slate-100 leading-relaxed max-w-3xl">
-              Al vender una propiedad en Uruguay, el propietario debe prever tres conceptos principales: <strong>ITP (2% sobre valor catastral)</strong>, <strong>IRPF por incrementos patrimoniales (1,8% ficto para compras anteriores al 1/7/2007 o 12% sobre la ganancia real si se compró después)</strong> y los <strong>honorarios inmobiliarios habituales (3% + IVA al escriturar)</strong>. Abajo podés simular tu neto aproximado y pedir una tasación real de mercado en {SITE_COMMERCIAL_DATA.appraisalTurnaround}.
-            </p>
+              <p className="text-sm sm:text-base lg:text-lg text-slate-100 leading-relaxed">
+                Al vender una propiedad en Uruguay, el propietario debe prever tres conceptos principales: <strong>ITP (2% sobre valor catastral)</strong>, <strong>IRPF por incrementos patrimoniales (1,8% ficto para compras anteriores al 1/7/2007 o 12% sobre la ganancia real si se compró después)</strong> y los <strong>honorarios inmobiliarios habituales (3% + IVA al escriturar)</strong>. Abajo podés simular tu neto aproximado y pedir una tasación real de mercado en {SITE_COMMERCIAL_DATA.appraisalTurnaround}.
+              </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <a
-                href="#calculadora-gastos-venta"
-                className="inline-flex items-center space-x-2 bg-[#E85D04] hover:bg-[#FF8500] text-white font-black text-xs sm:text-sm px-5 py-3 rounded-xl shadow-lg transition-all"
-              >
-                <Calculator className="w-4 h-4" />
-                <span>Usar la Calculadora</span>
-              </a>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center space-x-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-all"
-              >
-                <PhoneCall className="w-4 h-4 text-amber-300" />
-                <span>Pedir Tasación Sin Costo</span>
-              </a>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href="#calculadora-gastos-venta"
+                  className="inline-flex items-center space-x-2 bg-[#E85D04] hover:bg-[#FF8500] text-white font-black text-xs sm:text-sm px-5 py-3 rounded-xl shadow-lg transition-all"
+                >
+                  <Calculator className="w-4 h-4" />
+                  <span>Usar la Calculadora</span>
+                </a>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center space-x-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-all"
+                >
+                  <PhoneCall className="w-4 h-4 text-amber-300" />
+                  <span>Pedir Tasación Sin Costo</span>
+                </a>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-4 text-xs text-purple-200 pt-2">
+                <span className="inline-flex items-center gap-1.5">
+                  <Calendar className="w-3.5 h-3.5 text-amber-300" />
+                  Actualizado: Enero 2027
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-amber-300" />
+                  Por {SITE_NAP.director} ({SITE_NAP.brandName})
+                </span>
+              </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs text-purple-200 pt-2">
-              <span className="inline-flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-amber-300" />
-                Actualizado: Enero 2027
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-amber-300" />
-                Por {SITE_NAP.director} ({SITE_NAP.brandName})
-              </span>
+            <div className="lg:col-span-5">
+              <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20">
+                <Image
+                  src="/images/placa-gastos-vender-uruguay.jpg"
+                  alt="Diseño de Inmobiliaria Montaño: guía y calculadora de gastos ITP e IRPF al vender una propiedad en Uruguay"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 440px"
+                  priority
+                />
+              </div>
             </div>
           </div>
         </section>

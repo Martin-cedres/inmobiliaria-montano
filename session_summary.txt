@@ -1724,3 +1724,24 @@
   - `npm run build` → exit `0` (`103/103` páginas estáticas/ISR).
   - Pruebas HTTP/Markdown locales en puerto `3015` (servidor apagado al finalizar) → `VERIFY_EXIT=0`: las 3 nuevas landings respondieron `200` en HTML (`2` tablas, `5` `<details>`, `2` bloques `ld+json`) y en `Accept: text/markdown`; presentes en `/sitemap.xml`, `/llms.txt` y `/llms-full.txt`; `MortgageSimulator`, propiedades similares y disclaimers presentes en ficha real apta banco (`/propiedad/venta-casa-plaza-arriaga-san-jose-mon234`); `0` ocurrencias visibles de `15 reseñas` / `15 opiniones`.
 - **Clarificación de sigla `ACM` (lenguaje claro para propietarios):** reemplazadas las apariciones sueltas de `ACM` por "tasación real de mercado" / "informe comparativo de ventas reales de tu zona" en `Header.tsx`, `SellerCostCalculator.tsx`, `vender-propiedad-san-jose`, `tasaciones-san-jose-de-mayo`, las 3 nuevas landings de vendedores, `site-data.ts`, `DepartmentInterlinking.tsx`, `markdown-router/route.ts` y `llms-full.txt/route.ts`. Recompilado localmente (`TSC_EXIT=0`, `BUILD_EXIT=0`, `103/103`).
+- **Deploy a producción y verificación en vivo (commit `f0f2c1a` en `main`):**
+  - Excluidos del commit `src/data/telemetry_data.json` y `src/db/properties.json` (modificados localmente durante pruebas).
+  - `git push origin main` → desplegado en `https://www.inmobiliariamontano.uy` (`HTTP 200`).
+  - Las 3 nuevas landings verificadas en vivo (`HTML 200`, `2` tablas, `5` `<details>`, `visible15=false`, `looseACM=false`, `Accept: text/markdown` `200 text/markdown; charset=utf-8`).
+  - `/sitemap.xml`, `/llms.txt` y `/llms-full.txt` incluyen las 3 nuevas rutas (`all3=true`).
+  - Ficha apta banco en vivo (`/propiedad/venta-casa-plaza-arriaga-san-jose-mon234`): `sim=true`, `similar=true`, `disclaimer=true`, `badge5=true`, `visible15=false`.
+  - **IndexNow:** `HTTP 200` (`48` URLs aceptadas).
+  - **Auditoría SEO/GEO en vivo:** `12/14 [OK]` (`15/15` bots IA, JSON-LD, tablas HTML, `Accept: text/markdown`, `sitemap.xml`, `llms*.txt`, `/.well-known/*`). *(GSC y Bing ya verificados por DNS / importación GSC.)*
+
+=== Sesión 2027-01-01 (Parte 4) — Imágenes Ilustrativas en las 3 Nuevas Landings (Local) ===
+- Generadas 3 fotografías editoriales `4:3` sin texto ni marcas de agua y optimizadas con `sharp` a `1200x900` JPEG (`mozjpeg`, `quality: 84`):
+  - `public/images/landing-gastos-vender-uruguay.jpg` (119 KB) → integrada en Hero 2 columnas (`7/5`) y `og:image`/`twitter:image` de `/guia-vender-propiedad-san-jose-gastos-irpf-itp`.
+  - `public/images/landing-propiedad-heredada-sucesion.jpg` (269 KB) → integrada en Hero `7/5` y OG de `/vender-propiedad-heredada-sucesion-san-jose`.
+  - `public/images/landing-ruta1-libertad-kiyu.jpg` (203 KB) → integrada en Hero `7/5` y OG de `/vender-y-tasar-propiedad-libertad-ciudad-del-plata`.
+- Sin `git push` ni deploy a Vercel (pendiente de revisión visual en `localhost:3000`).
+- **Reemplazo de fotos por diseños gráficos de marca (`public/images/landing-*.jpg`, `1200x900`):** creado `scripts/generate-landing-graphics.mjs` (Playwright + fuentes locales `Inter-Black`/`Inter-Bold` + logo oficial `public/logo-clean.png` + `sharp`). Generadas e inspeccionadas visualmente las 3 placas vectoriales (cero fotografías) con identidad púrpura/dorado/naranja de Montaño y franja NAP oficial:
+  - `landing-gastos-vender-uruguay.jpg` (`107 KB`): íconos vectoriales de calculadora USD, documento fiscal y llave + pills `ITP 2% Catastro`, `IRPF 1,8% / 12%`, `0 Costo Inicial`.
+  - `landing-propiedad-heredada-sucesion.jpg` (`111 KB`): íconos de casa familiar, balanza de equidad y sello notarial + pills `Tasación Imparcial`, `Entrega 24–48 hs`, `Respaldo Notarial`.
+  - `landing-ruta1-libertad-kiyu.jpg` (`111 KB`): esquema vectorial del corredor Ruta 1 (`Ecilda Paullier`, `Rafael Perazza`, `Kiyú`, `Libertad`, `Ciudad del Plata`).
+- Actualizados `alt` y `openGraph.images[].alt` en las 3 landings. Sin `git push` ni deploy.
+- **Cache-bust `next/image`:** renombradas las 3 placas de `landing-*.jpg` a `placa-*.jpg` (`public/images/placa-gastos-vender-uruguay.jpg`, `placa-propiedad-heredada-sucesion.jpg`, `placa-ruta1-libertad-kiyu.jpg`), actualizado `scripts/generate-landing-graphics.mjs` y las 3 landings, limpiado `.next/cache/images` y recompilado (`BUILD=0`).
