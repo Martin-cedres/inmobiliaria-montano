@@ -3,18 +3,22 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { getAllProperties, findPropertyBySlugOrPrevious } from '@/lib/propertiesStore';
+import { getAllProperties, getCachedProperties, findPropertyBySlugOrPrevious } from '@/lib/propertiesStore';
 import { generatePropertyMetadata, generatePropertyJsonLd, getPillarPageForProperty } from '@/utils/seo';
-import { buildGeneralWhatsAppLink, buildPropertyWhatsAppLink } from '@/utils/whatsapp';
+import { MONTAÑO_WHATSAPP_PHONE, buildGeneralWhatsAppLink, buildPropertyWhatsAppLink } from '@/utils/whatsapp';
+import { GOOGLE_MAPS_STATS } from '@/data/reviewsAndDemands';
 import {
   buildClosureSocialCaptureCopy,
   isClosedOrReservedStatus,
 } from '@/components/admin/flyer-templates/closurePresets';
-import { MapPin, Bed, Bath, Maximize2, Car, Building, CheckCircle2, MessageCircle, ArrowLeft, ShieldCheck, Share2, Compass, Trees, Droplets, FileCheck, Landmark, ArrowLeftRight, Wifi, Flame, Zap, Dog, Waves, LayoutGrid, Milestone, DollarSign, Layers } from 'lucide-react';
+import { MapPin, Bed, Bath, Maximize2, Car, Building, CheckCircle2, MessageCircle, ArrowLeft, ShieldCheck, Share2, Compass, Trees, Droplets, FileCheck, Landmark, ArrowLeftRight, Wifi, Flame, Zap, Dog, Waves, LayoutGrid, Milestone, DollarSign, Layers, Star, Calendar } from 'lucide-react';
 import { PropertyMapWrapper } from '@/components/PropertyMapWrapper';
 import { SharePropertyModal } from '@/components/SharePropertyModal';
 import { PropertyGallery } from '@/components/PropertyGallery';
 import { PropertyDescriptionRenderer } from '@/components/PropertyDescriptionRenderer';
+import { PropertyCard } from '@/components/PropertyCard';
+import { MortgageSimulator } from '@/components/calculators/MortgageSimulator';
+import { BuyerSearchCapture } from '@/components/BuyerSearchCapture';
 import PropertyBreadcrumbs from '@/components/seo/PropertyBreadcrumbs';
 import { PropertyTracker } from '@/components/analytics/PropertyTracker';
 import { WhatsAppTrackButton } from '@/components/analytics/WhatsAppTrackButton';
@@ -77,6 +81,56 @@ export default async function PropertyDetailPage({ params }: PropertyDetailPageP
   const ownerClosureWaUrl = closureCapture
     ? buildGeneralWhatsAppLink(closureCapture.ownerWhatsAppSubject)
     : '';
+
+  const isBankEligible = Boolean(
+    property.legalCertainties?.bankCreditEligible || property.features?.bankCreditEligible
+  );
+  const canShowMortgageSimulator =
+    property.operation === 'venta' &&
+    property.status !== 'vendido' &&
+    isBankEligible &&
+    property.price.currency === 'USD' &&
+    property.price.amount > 0 &&
+    property.price.priceMode !== 'consultar' &&
+    property.price.priceMode !== 'reservado' &&
+    property.price.priceMode !== 'oculto';
+
+  const baseSiteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.inmobiliariamontano.uy';
+  const propertyCanonicalUrl = `${baseSiteUrl}/propiedad/${property.slug}`;
+  const visitWhatsappUrl = `https://wa.me/${MONTAÑO_WHATSAPP_PHONE}?text=${encodeURIComponent(
+    `Hola Daniel, quiero agendar una visita presencial para la propiedad Ref. #${property.codeRef} (${property.title}).\n\n🔗 ${propertyCanonicalUrl}\n¿Qué días y horarios tenés disponibles?`
+  )}`;
+  const bankWhatsappUrl = `https://wa.me/${MONTAÑO_WHATSAPP_PHONE}?text=${encodeURIComponent(
+    `Hola Daniel, quiero consultar para comprar con crédito bancario la propiedad Ref. #${property.codeRef} (${property.title}).\n\n🔗 ${propertyCanonicalUrl}\n¿Me confirmás requisitos y documentación?`
+  )}`;
+
+  // Selección de hasta 3 propiedades similares disponibles en San José
+  const catalogForSimilar = await getCachedProperties();
+  const similarProperties = catalogForSimilar
+    .filter(
+      (p) =>
+        p.id !== property.id &&
+        (p.status === 'disponible' || p.status === 'oportunidad') &&
+        p.operation !== 'busqueda'
+    )
+    .sort((a, b) => {
+      const score = (item: typeof a) => {
+        let s = 0;
+        if (item.operation === property.operation) s += 100;
+        if (item.category === property.category) s += 60;
+        if (
+          property.price.amount > 0 &&
+          item.price.amount > 0 &&
+          item.price.currency === property.price.currency
+        ) {
+          const ratio = Math.abs(item.price.amount - property.price.amount) / property.price.amount;
+          s += Math.max(0, 30 - ratio * 30);
+        }
+        return s;
+      };
+      return score(b) - score(a);
+    })
+    .slice(0, 3);
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50">
@@ -231,6 +285,17 @@ export default async function PropertyDetailPage({ params }: PropertyDetailPageP
               <h3 className="text-lg sm:text-xl font-black text-[#5E1754]">Descripción de la Propiedad</h3>
               <PropertyDescriptionRenderer description={property.description} />
             </div>
+
+            {/* Simulador Orientativo de Cuota Hipotecaria (solo en ventas USD aptas para banco con precio visible) */}
+            {canShowMortgageSimulator && (
+              <MortgageSimulator
+                propertyPriceUsd={property.price.amount}
+                propertyTitle={property.title}
+                propertyCodeRef={property.codeRef}
+                propertySlug={property.slug}
+                propertyId={property.id}
+              />
+            )}
 
             {/* Interactive Map Section (Opcional - Oculto únicamente si hasLocation es false) */}
             {property.location.hasLocation !== false && (
@@ -615,10 +680,17 @@ export default async function PropertyDetailPage({ params }: PropertyDetailPageP
                   <p className="text-xs font-semibold text-slate-500 mt-0.5">Director & Asesor Inmobiliario</p>
                 </div>
 
-                {/* Trust Badge - Violeta Soft Neutro */}
-                <div className="inline-flex items-center bg-[#5E1754]/8 border border-[#5E1754]/15 text-[#5E1754] text-[11px] font-extrabold px-3.5 py-1 rounded-full shadow-2xs">
-                  <span>Atención personalizada</span>
-                </div>
+                {/* Sello de reputación en Google (sin mostrar cantidad de reseñas) */}
+                <a
+                  href={GOOGLE_MAPS_STATS.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center space-x-1.5 bg-amber-50 hover:bg-amber-100 border border-amber-200/90 text-amber-950 text-[11px] font-black px-3.5 py-1.5 rounded-full shadow-2xs transition-colors"
+                  title="Ver perfil oficial en Google Maps"
+                >
+                  <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" aria-hidden="true" />
+                  <span>{GOOGLE_MAPS_STATS.ratingValue.toFixed(1)} en Google</span>
+                </a>
               </div>
 
               {/* Primary CTA Button */}
@@ -648,6 +720,32 @@ export default async function PropertyDetailPage({ params }: PropertyDetailPageP
                 )}
               </WhatsAppTrackButton>
 
+              {/* Micro-CTAs de baja fricción */}
+              {!isClosedOrReserved && property.operation !== 'busqueda' && (
+                <div className="grid grid-cols-1 gap-2">
+                  <a
+                    href={visitWhatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center space-x-2 bg-slate-50 hover:bg-purple-50 text-[#5E1754] border border-purple-200/80 font-extrabold text-xs py-2.5 px-4 rounded-xl transition-colors"
+                  >
+                    <Calendar className="w-3.5 h-3.5 text-[#E85D04]" />
+                    <span>Agendar visita presencial</span>
+                  </a>
+                  {isBankEligible && property.operation === 'venta' && (
+                    <a
+                      href={bankWhatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full inline-flex items-center justify-center space-x-2 bg-purple-50/80 hover:bg-purple-100 text-[#5E1754] border border-purple-200 font-extrabold text-xs py-2.5 px-4 rounded-xl transition-colors"
+                    >
+                      <Landmark className="w-3.5 h-3.5 text-[#5E1754]" />
+                      <span>Consultar compra con banco</span>
+                    </a>
+                  )}
+                </div>
+              )}
+
               {/* Secondary Backup Action: Share Property Button */}
               <div className="pt-5 mt-2 border-t border-slate-100 flex justify-center">
                 <SharePropertyModal property={property} variant="button" />
@@ -657,6 +755,44 @@ export default async function PropertyDetailPage({ params }: PropertyDetailPageP
 
           </div>
 
+        </div>
+
+        {/* Propiedades similares disponibles en San José */}
+        {similarProperties.length > 0 && (
+          <section
+            aria-label="Propiedades similares disponibles en San José"
+            className="mt-10 space-y-5 text-left"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200/80 pb-3">
+              <div>
+                <span className="text-[11px] font-black uppercase tracking-wider text-[#E85D04]">
+                  Alternativas en San José
+                </span>
+                <h2 className="text-xl sm:text-2xl font-black text-slate-900">
+                  Propiedades similares disponibles en San José
+                </h2>
+              </div>
+              <Link
+                href={getPillarPageForProperty(property).href}
+                className="text-xs font-extrabold text-[#5E1754] hover:text-[#E85D04] transition-colors"
+              >
+                Ver más opciones →
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {similarProperties.map((sim, idx) => (
+                <PropertyCard key={sim.id} property={sim} index={idx} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Captura de demanda compradora / inquilina */}
+        <div className="mt-10">
+          <BuyerSearchCapture
+            variant={isClosedOrReserved ? 'property-closed' : 'catalog'}
+            defaultOperation={property.operation === 'alquiler' ? 'alquiler' : 'venta'}
+          />
         </div>
 
         {/* Banner de Captación Cruzada para Propietarios (Flyer Cuadrado Oficial) */}

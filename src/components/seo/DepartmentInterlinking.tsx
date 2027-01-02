@@ -69,6 +69,18 @@ const COMMERCIAL_PILLARS = [
     icon: ShieldCheck,
   },
   {
+    title: 'Tasación imparcial y venta de inmuebles en sucesión',
+    shortTitle: 'Vender Propiedad Heredada',
+    href: '/vender-propiedad-heredada-sucesion-san-jose',
+    icon: ShieldCheck,
+  },
+  {
+    title: 'Vender o tasar en Libertad, Ciudad del Plata y Kiyú',
+    shortTitle: 'Vender en Ruta 1',
+    href: '/vender-y-tasar-propiedad-libertad-ciudad-del-plata',
+    icon: MapPin,
+  },
+  {
     title: 'Alquilar y Administrar mi Propiedad en San José',
     shortTitle: 'Alquilar y Administrar',
     href: '/alquilar-mi-propiedad-san-jose',
@@ -90,7 +102,7 @@ const GUIDES_AND_OBSERVATORY = [
     icon: Calculator,
   },
   {
-    title: 'Cómo se tasa una propiedad con método ACM en San José',
+    title: 'Cómo se calcula el valor real de una propiedad en San José',
     shortTitle: 'Guía de Tasaciones',
     href: '/guia-tasacion-inmobiliaria-san-jose',
     icon: BookOpen,
@@ -118,6 +130,12 @@ const GUIDES_AND_OBSERVATORY = [
     shortTitle: 'Guía Terrenos y Chacras',
     href: '/guia-comprar-terrenos-chacras-san-jose',
     icon: Compass,
+  },
+  {
+    title: 'Calculadora de ITP (2%), IRPF y honorarios al vender',
+    shortTitle: 'Gastos al Vender (ITP/IRPF)',
+    href: '/guia-vender-propiedad-san-jose-gastos-irpf-itp',
+    icon: Calculator,
   },
   {
     title: 'Cobertura departamental completa de Inmobiliaria Montaño',

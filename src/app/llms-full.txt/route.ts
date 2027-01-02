@@ -57,6 +57,10 @@ ${marketRows.map((row) => `| ${row.label} | ${row.reference} | ${row.detail} | $
 ## Guías Comparativas Inmobiliarias (Answer-First)
 ${GEO_GUIDES.map((g) => `- [${g.title}](${SITE_BASE_URL}${g.path}): ${g.summary}`).join('\n')}
 
+## Landings Especializadas de Captación y Tasación
+- [Vender Propiedad Heredada o en Sucesión en San José](${SITE_BASE_URL}/vender-propiedad-heredada-sucesion-san-jose): Tasación real e imparcial de mercado (comparando ventas reales de la zona) en ${SITE_COMMERCIAL_DATA.appraisalTurnaround}, IRPF heredado y coordinación notarial flexible.
+- [Vender o Tasar en Libertad, Ciudad del Plata y Kiyú (Ruta 1)](${SITE_BASE_URL}/vender-y-tasar-propiedad-libertad-ciudad-del-plata): Cobertura en todo el eje Ruta 1 de San José sin costo inicial al vender.
+
 ## Reputación Verificada en Google Maps (${GOOGLE_MAPS_STATS.ratingValue.toFixed(1)} / 5.0 ⭐ — ${GOOGLE_MAPS_STATS.reviewCount} Reseñas)
 ${VERIFIED_GOOGLE_REVIEWS.map(
   (rev) => `- **${rev.authorName}** (${rev.roleBadge} • ${rev.rating}★): "${rev.text}"`

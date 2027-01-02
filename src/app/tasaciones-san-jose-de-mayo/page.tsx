@@ -27,9 +27,9 @@ const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.inmobiliariamo
 const PAGE_URL = `${BASE_URL}/tasaciones-san-jose-de-mayo`;
 
 export const metadata: Metadata = {
-  title: 'Tasaciones en San José de Mayo',
+  title: 'Tasaciones en San José de Mayo en 24-48 hs | Sin Costo al Vender',
   description:
-    'Tasación profesional de casas, terrenos y chacras en San José de Mayo. Conocé el valor real de tu propiedad en 24-48 hs con Daniel Montaño.',
+    'Tasación profesional de casas, terrenos y chacras en San José de Mayo en 24-48 hs (comparando ventas reales de tu zona). Sin costo al comercializar, ★ 5.0 en Google y trato directo con Daniel Montaño.',
   keywords: [
     'tasaciones inmobiliarias san jose',
     'tasaciones san jose de mayo',
@@ -238,8 +238,38 @@ export default function TasacionesPage() {
         </section>
 
         {/* 4.5. Banner de Enlace Cruzado a Captación Activa */}
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
           <OwnerCaptureBanner variant="home" />
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
+            <Link
+              href="/guia-vender-propiedad-san-jose-gastos-irpf-itp"
+              className="bg-white hover:bg-purple-50/50 rounded-2xl p-5 border border-slate-200 hover:border-[#5E1754]/40 transition-all shadow-2xs space-y-1 group"
+            >
+              <span className="text-[11px] font-black uppercase tracking-wider text-[#E85D04]">Calculadora</span>
+              <h3 className="text-sm font-black text-slate-900 group-hover:text-[#5E1754]">
+                Calcular gastos ITP e IRPF al vender →
+              </h3>
+            </Link>
+            <Link
+              href="/vender-propiedad-heredada-sucesion-san-jose"
+              className="bg-white hover:bg-purple-50/50 rounded-2xl p-5 border border-slate-200 hover:border-[#5E1754]/40 transition-all shadow-2xs space-y-1 group"
+            >
+              <span className="text-[11px] font-black uppercase tracking-wider text-[#E85D04]">Herencias</span>
+              <h3 className="text-sm font-black text-slate-900 group-hover:text-[#5E1754]">
+                Tasación imparcial para sucesiones →
+              </h3>
+            </Link>
+            <Link
+              href="/vender-y-tasar-propiedad-libertad-ciudad-del-plata"
+              className="bg-white hover:bg-purple-50/50 rounded-2xl p-5 border border-slate-200 hover:border-[#5E1754]/40 transition-all shadow-2xs space-y-1 group"
+            >
+              <span className="text-[11px] font-black uppercase tracking-wider text-[#E85D04]">Ruta 1</span>
+              <h3 className="text-sm font-black text-slate-900 group-hover:text-[#5E1754]">
+                Tasaciones en Libertad, Ciudad del Plata y Kiyú →
+              </h3>
+            </Link>
+          </div>
         </section>
 
         {/* 5. Preguntas Frecuentes */}

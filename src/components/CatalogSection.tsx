@@ -9,7 +9,8 @@ import { PropertyCard } from '@/components/PropertyCard';
 import { CatalogMapWrapper } from '@/components/CatalogMapWrapper';
 import { Property, PropertyCategory } from '@/types/property';
 import { SharePropertyModal } from '@/components/SharePropertyModal';
-import { Building2, SearchX, RotateCcw, LayoutGrid, MapPin, Compass } from 'lucide-react';
+import { BuyerSearchCapture } from '@/components/BuyerSearchCapture';
+import { Building2, SearchX, RotateCcw, LayoutGrid, MapPin, Compass, Landmark } from 'lucide-react';
 
 function CatalogUrlSyncHandler({
   onCategoryFound,
@@ -53,6 +54,10 @@ interface CatalogSectionProps {
 
 export function CatalogSection({ initialProperties }: CatalogSectionProps) {
   const [selectedCategory, setSelectedCategory] = useState<PropertyCategory>('todos');
+  const [operationFilter, setOperationFilter] = useState<'todas' | 'venta' | 'alquiler'>('todas');
+  const [bankOnly, setBankOnly] = useState<boolean>(false);
+  const [minBedrooms, setMinBedrooms] = useState<number>(0);
+  const [sortBy, setSortBy] = useState<'featured' | 'price_asc' | 'price_desc'>('featured');
   const [properties] = useState<Property[]>(initialProperties);
   const [viewMode, setViewMode] = useState<'grid' | 'map'>('grid');
   const [activePropertyId, setActivePropertyId] = useState<string | null>(null);
@@ -60,10 +65,26 @@ export function CatalogSection({ initialProperties }: CatalogSectionProps) {
   const [visibleCount, setVisibleCount] = useState(24);
   const loadMoreRef = React.useRef<HTMLDivElement | null>(null);
 
-  // Reiniciar conteo visible al cambiar de categoría (mantiene catálogo completo en SSR sin ocultar fichas a bots)
-  useEffect(() => {
+  const hasActiveFilters =
+    selectedCategory !== 'todos' ||
+    operationFilter !== 'todas' ||
+    bankOnly ||
+    minBedrooms > 0 ||
+    sortBy !== 'featured';
+
+  const resetAllFilters = () => {
+    setSelectedCategory('todos');
+    setOperationFilter('todas');
+    setBankOnly(false);
+    setMinBedrooms(0);
+    setSortBy('featured');
     setVisibleCount(24);
-  }, [selectedCategory]);
+  };
+
+  const handleCategoryChange = (cat: PropertyCategory) => {
+    setSelectedCategory(cat);
+    setVisibleCount(24);
+  };
 
   // Centinela de carga progresiva sin layout shift
   useEffect(() => {
@@ -147,31 +168,63 @@ export function CatalogSection({ initialProperties }: CatalogSectionProps) {
   const filteredProperties = useMemo(() => {
     const list = properties.filter((prop) => {
       if (selectedCategory !== 'todos') {
-        if (selectedCategory === 'apartamento' && (prop.category === 'apartamento' || prop.operation === 'alquiler')) {
-          return true;
+        if (selectedCategory === 'apartamento' && !(prop.category === 'apartamento' || prop.operation === 'alquiler')) {
+          return false;
         }
-        return prop.category === selectedCategory;
+        if (selectedCategory !== 'apartamento' && prop.category !== selectedCategory) {
+          return false;
+        }
       }
+
+      if (operationFilter !== 'todas' && prop.operation !== operationFilter) {
+        return false;
+      }
+
+      if (bankOnly) {
+        const eligible = Boolean(
+          prop.legalCertainties?.bankCreditEligible || prop.features?.bankCreditEligible
+        );
+        if (!eligible) return false;
+      }
+
+      if (minBedrooms > 0 && (prop.features?.bedrooms || 0) < minBedrooms) {
+        return false;
+      }
+
       return true;
     });
 
-    // Orden de vidriera:
-    // 1. Respetar sortOrder manual asignado desde el Admin (Drag & Drop) si existe
-    // 2. Orden cronológico estricto por fecha de publicación (lo más nuevo primero)
-    // Mantiene las fajas de vendidos, alquilados y reservados intercaladas en su fecha real como prueba social
+    const getComparablePrice = (p: Property): number | null => {
+      const mode = p.price.priceMode || (p.price.amount === 0 ? 'consultar' : 'visible');
+      if (p.price.amount <= 0 || mode === 'consultar' || mode === 'reservado' || mode === 'oculto') {
+        return null;
+      }
+      // Normaliza UYU a USD aproximado solo para ordenamiento relativo si se mezclan monedas
+      return p.price.currency === 'UYU' ? p.price.amount / 42 : p.price.amount;
+    };
+
     return [...list].sort((a, b) => {
+      if (sortBy === 'price_asc' || sortBy === 'price_desc') {
+        const pa = getComparablePrice(a);
+        const pb = getComparablePrice(b);
+        if (pa === null && pb === null) return 0;
+        if (pa === null) return 1;
+        if (pb === null) return -1;
+        return sortBy === 'price_asc' ? pa - pb : pb - pa;
+      }
+
       const orderA = a.sortOrder !== undefined && a.sortOrder !== null ? a.sortOrder : 999999;
       const orderB = b.sortOrder !== undefined && b.sortOrder !== null ? b.sortOrder : 999999;
       if (orderA !== orderB) return orderA - orderB;
       return new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime();
     });
-  }, [properties, selectedCategory]);
+  }, [properties, selectedCategory, operationFilter, bankOnly, minBedrooms, sortBy]);
 
   return (
     <div id="catalogo" className="scroll-mt-20 sm:scroll-mt-24 flex-grow">
       <Suspense fallback={null}>
         <CatalogUrlSyncHandler
-          onCategoryFound={setSelectedCategory}
+          onCategoryFound={handleCategoryChange}
           onViewModeFound={setViewMode}
           onFocusFound={setActivePropertyId}
         />
@@ -180,20 +233,121 @@ export function CatalogSection({ initialProperties }: CatalogSectionProps) {
       {/* Category Chips Bar */}
       <CategoryChips
         selectedCategory={selectedCategory}
-        onSelectCategory={setSelectedCategory}
+        onSelectCategory={handleCategoryChange}
       />
 
       <main className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         
         {/* Section Title Header */}
-        <div className="mb-8 text-left">
-          <div className="inline-flex items-center space-x-1.5 text-xs font-black uppercase tracking-wider text-[#9A3412] mb-2">
-            <Building2 className="w-4 h-4 text-[#9A3412]" />
-            <span>Catálogo Inmobiliario</span>
+        <div className="mb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-4 text-left">
+          <div>
+            <div className="inline-flex items-center space-x-1.5 text-xs font-black uppercase tracking-wider text-[#9A3412] mb-2">
+              <Building2 className="w-4 h-4 text-[#9A3412]" />
+              <span>Catálogo Inmobiliario</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight">
+              Encontrá tu Próximo Inmueble
+            </h2>
           </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight">
-            Encontrá tu Próximo Inmueble
-          </h2>
+
+          <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
+            <span className="bg-white border border-slate-200 rounded-full px-3 py-1 text-slate-700">
+              {filteredProperties.length} {filteredProperties.length === 1 ? 'resultado' : 'resultados'}
+            </span>
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={resetAllFilters}
+                className="inline-flex items-center gap-1 text-[#5E1754] hover:text-[#E85D04] font-extrabold px-2.5 py-1 rounded-full hover:bg-purple-50 transition-colors cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Limpiar filtros</span>
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Barra compacta de filtros rápidos */}
+        <div className="mb-7 bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-3 sm:p-4 flex flex-wrap items-center gap-2.5 sm:gap-3">
+          {/* Operación */}
+          <div className="inline-flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/70">
+            {(['todas', 'venta', 'alquiler'] as const).map((op) => (
+              <button
+                key={op}
+                type="button"
+                onClick={() => {
+                  setOperationFilter(op);
+                  setVisibleCount(24);
+                }}
+                className={`px-3 py-1.5 rounded-lg text-xs font-extrabold transition-colors cursor-pointer ${
+                  operationFilter === op
+                    ? 'bg-[#5E1754] text-white shadow-2xs'
+                    : 'text-slate-600 hover:text-[#5E1754]'
+                }`}
+              >
+                {op === 'todas' ? 'Todas' : op === 'venta' ? 'Venta' : 'Alquiler'}
+              </button>
+            ))}
+          </div>
+
+          {/* Toggle Apta para Banco */}
+          <button
+            type="button"
+            onClick={() => {
+              setBankOnly((prev) => !prev);
+              setVisibleCount(24);
+            }}
+            aria-pressed={bankOnly}
+            className={`inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold border transition-colors cursor-pointer ${
+              bankOnly
+                ? 'bg-[#5E1754] text-white border-[#5E1754] ring-2 ring-[#E85D04]/40'
+                : 'bg-purple-50/70 text-[#5E1754] border-purple-200 hover:border-[#5E1754]/50'
+            }`}
+          >
+            <Landmark className={`w-3.5 h-3.5 ${bankOnly ? 'text-amber-300' : 'text-[#E85D04]'}`} />
+            <span>Apta para Banco</span>
+          </button>
+
+          {/* Dormitorios mínimos */}
+          <div className="flex items-center gap-1.5">
+            <label htmlFor="catalog-min-bedrooms" className="text-[11px] font-extrabold text-slate-500 uppercase hidden sm:inline">
+              Dorm.
+            </label>
+            <select
+              id="catalog-min-bedrooms"
+              value={minBedrooms}
+              onChange={(e) => {
+                setMinBedrooms(Number(e.target.value));
+                setVisibleCount(24);
+              }}
+              className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#5E1754] cursor-pointer"
+            >
+              <option value={0}>Dormitorios: cualquiera</option>
+              <option value={1}>1+ dormitorio</option>
+              <option value={2}>2+ dormitorios</option>
+              <option value={3}>3+ dormitorios</option>
+            </select>
+          </div>
+
+          {/* Orden */}
+          <div className="flex items-center gap-1.5 sm:ml-auto">
+            <label htmlFor="catalog-sort" className="text-[11px] font-extrabold text-slate-500 uppercase hidden sm:inline">
+              Orden
+            </label>
+            <select
+              id="catalog-sort"
+              value={sortBy}
+              onChange={(e) => {
+                setSortBy(e.target.value as 'featured' | 'price_asc' | 'price_desc');
+                setVisibleCount(24);
+              }}
+              className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#5E1754] cursor-pointer"
+            >
+              <option value="featured">Destacadas</option>
+              <option value="price_asc">Menor precio</option>
+              <option value="price_desc">Mayor precio</option>
+            </select>
+          </div>
         </div>
 
         {/* Property Catalog Content (Grid or Interactive Map Split View) */}
@@ -409,22 +563,40 @@ export function CatalogSection({ initialProperties }: CatalogSectionProps) {
             </div>
           )
         ) : (
-          /* Clean Vector Empty Search State */
-          <div className="bg-white rounded-3xl p-10 sm:p-14 text-center border border-slate-200 shadow-xs max-w-md mx-auto my-8 space-y-4">
-            <div className="w-16 h-16 bg-purple-50 text-[#5E1754] rounded-full flex items-center justify-center mx-auto text-2xl font-bold">
-              <SearchX className="w-8 h-8 text-[#5E1754]" />
+          /* Clean Vector Empty Search State + Captura de búsqueda */
+          <div className="space-y-8 my-8">
+            <div className="bg-white rounded-3xl p-10 sm:p-12 text-center border border-slate-200 shadow-xs max-w-md mx-auto space-y-4">
+              <div className="w-16 h-16 bg-purple-50 text-[#5E1754] rounded-full flex items-center justify-center mx-auto text-2xl font-bold">
+                <SearchX className="w-8 h-8 text-[#5E1754]" />
+              </div>
+              <h3 className="text-lg font-black text-slate-900">No encontramos propiedades con esos filtros</h3>
+              <p className="text-xs text-slate-500 leading-relaxed">
+                Probá limpiar los filtros para ver toda la cartera activa en San José o dejanos tu búsqueda abajo.
+              </p>
+              <button
+                type="button"
+                onClick={resetAllFilters}
+                className="bg-[#5E1754] hover:bg-[#350A2F] text-white font-bold text-xs px-5 py-2.5 rounded-full transition-all shadow flex items-center space-x-2 mx-auto cursor-pointer"
+              >
+                <RotateCcw className="w-4 h-4 text-amber-300" />
+                <span>Ver Todas las Propiedades</span>
+              </button>
             </div>
-            <h3 className="text-lg font-black text-slate-900">No encontramos propiedades en esta categoría</h3>
-            <p className="text-xs text-slate-500 leading-relaxed">
-              Prueba cambiar la categoría para ver más oportunidades disponibles en San José.
-            </p>
-            <button
-              onClick={() => setSelectedCategory('todos')}
-              className="bg-[#5E1754] hover:bg-[#350A2F] text-white font-bold text-xs px-5 py-2.5 rounded-full transition-all shadow flex items-center space-x-2 mx-auto cursor-pointer"
-            >
-              <RotateCcw className="w-4 h-4 text-amber-300" />
-              <span>Ver Todas las Propiedades</span>
-            </button>
+
+            <BuyerSearchCapture
+              variant="empty-filter"
+              defaultOperation={operationFilter === 'alquiler' ? 'alquiler' : 'venta'}
+            />
+          </div>
+        )}
+
+        {/* Bloque de captura de demanda compradora / inquilina debajo del catálogo */}
+        {filteredProperties.length > 0 && (
+          <div className="mt-10 sm:mt-12">
+            <BuyerSearchCapture
+              variant="catalog"
+              defaultOperation={operationFilter === 'alquiler' ? 'alquiler' : 'venta'}
+            />
           </div>
         )}
 

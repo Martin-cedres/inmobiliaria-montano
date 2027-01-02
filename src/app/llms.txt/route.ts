@@ -98,6 +98,8 @@ ${GEO_GUIDES.map((g) => `- [${g.title}](${SITE_BASE_URL}${g.path}): ${g.summary}
 - [Locales Comerciales y Galpones](${SITE_BASE_URL}/locales-comerciales-y-galpones-san-jose)
 - [Tasaciones Oficiales](${SITE_BASE_URL}/tasaciones-san-jose-de-mayo)
 - [Vender mi Propiedad](${SITE_BASE_URL}/vender-propiedad-san-jose)
+- [Vender Propiedad Heredada o en Sucesión](${SITE_BASE_URL}/vender-propiedad-heredada-sucesion-san-jose)
+- [Vender o Tasar en Libertad, Ciudad del Plata y Kiyú](${SITE_BASE_URL}/vender-y-tasar-propiedad-libertad-ciudad-del-plata)
 - [Alquilar mi Propiedad y Administración](${SITE_BASE_URL}/alquilar-mi-propiedad-san-jose)
 - [Inversiones Inmobiliarias](${SITE_BASE_URL}/inversiones-inmobiliarias-san-jose)
 - [Observatorio de Estadísticas Inmobiliarias](${SITE_BASE_URL}/estadisticas-inmobiliarias-san-jose)

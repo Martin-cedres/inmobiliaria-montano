@@ -8,6 +8,7 @@ import { FloatingWhatsApp } from '@/components/FloatingWhatsApp';
 import { FaqAccordion, FaqItem } from '@/components/ui/FaqAccordion';
 import { VenderPropiedadJsonLd } from '@/components/seo/VenderPropiedadJsonLd';
 import { AppraisalPageForm } from '@/components/appraisal/AppraisalPageForm';
+import { SellerCostCalculator } from '@/components/calculators/SellerCostCalculator';
 import { ActiveDemandBoard } from '@/components/ActiveDemandBoard';
 import { GoogleReviewsSection } from '@/components/GoogleReviewsSection';
 import { RecentClosuresSection } from '@/components/RecentClosuresSection';
@@ -35,9 +36,9 @@ const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.inmobiliariamo
 const PAGE_URL = `${BASE_URL}/vender-propiedad-san-jose`;
 
 export const metadata: Metadata = {
-  title: 'Vender Propiedad en San José',
+  title: 'Vender Propiedad en San José | Tasación Real en 24-48 hs Sin Costo',
   description:
-    '¿Querés vender tu casa, terreno o campo en San José? Compradores calificados, tasación sin costo y gestión directa con Daniel Montaño.',
+    '¿Querés vender tu casa, terreno o chacra en San José? Compradores calificados, tasación real de mercado en 24-48 hs sin costo inicial, ★ 5.0 en Google y trato directo con Daniel Montaño.',
   keywords: [
     'vender propiedad san jose de mayo',
     'vender casa san jose uruguay',
@@ -276,8 +277,48 @@ export default async function VenderPropiedadPage() {
         />
 
         {/* 3. Formulario de Captación */}
-        <section id="formulario-tasacion" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <section id="formulario-tasacion" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-10">
           <AppraisalPageForm />
+        </section>
+
+        {/* 3.5. Calculadora de Gastos y Neto al Vender + Guías para Propietarios */}
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 sm:pb-12 space-y-6">
+          <SellerCostCalculator
+            title="Calculá tus gastos y neto estimado antes de publicar"
+            subtitle="Revisá ITP (2% catastral), IRPF (real o ficto) y honorarios habituales (3% + IVA al escriturar) antes de tomar una decisión."
+          />
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
+            <Link
+              href="/guia-vender-propiedad-san-jose-gastos-irpf-itp"
+              className="bg-white hover:bg-purple-50/50 rounded-2xl p-5 border border-slate-200 hover:border-[#5E1754]/40 transition-all shadow-2xs space-y-1.5 group"
+            >
+              <span className="text-[11px] font-black uppercase tracking-wider text-[#E85D04]">Guía completa</span>
+              <h3 className="text-sm sm:text-base font-black text-slate-900 group-hover:text-[#5E1754]">
+                Gastos al vender: ITP, IRPF y dueño directo vs inmobiliaria →
+              </h3>
+            </Link>
+
+            <Link
+              href="/vender-propiedad-heredada-sucesion-san-jose"
+              className="bg-white hover:bg-purple-50/50 rounded-2xl p-5 border border-slate-200 hover:border-[#5E1754]/40 transition-all shadow-2xs space-y-1.5 group"
+            >
+              <span className="text-[11px] font-black uppercase tracking-wider text-[#E85D04]">Sucesiones y herencias</span>
+              <h3 className="text-sm sm:text-base font-black text-slate-900 group-hover:text-[#5E1754]">
+                Vender propiedad heredada o en sucesión en San José →
+              </h3>
+            </Link>
+
+            <Link
+              href="/vender-y-tasar-propiedad-libertad-ciudad-del-plata"
+              className="bg-white hover:bg-purple-50/50 rounded-2xl p-5 border border-slate-200 hover:border-[#5E1754]/40 transition-all shadow-2xs space-y-1.5 group"
+            >
+              <span className="text-[11px] font-black uppercase tracking-wider text-[#E85D04]">Corredor Ruta 1</span>
+              <h3 className="text-sm sm:text-base font-black text-slate-900 group-hover:text-[#5E1754]">
+                Vender o tasar en Libertad, Ciudad del Plata y Kiyú →
+              </h3>
+            </Link>
+          </div>
         </section>
 
         {/* 4. Por qué vender con Inmobiliaria Montaño */}
@@ -360,7 +401,7 @@ export default async function VenderPropiedadPage() {
               <div className="w-10 h-10 rounded-xl bg-purple-50 text-[#5E1754] font-black flex items-center justify-center text-sm border border-purple-200">
                 01
               </div>
-              <h3 className="font-extrabold text-sm sm:text-base text-slate-900">Tasación y ACM Real</h3>
+              <h3 className="font-extrabold text-sm sm:text-base text-slate-900">Tasación Real de Mercado</h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
                 Visitamos tu inmueble e investigamos valores de transacciones reales cerradas en tu barrio de San José para determinar el precio óptimo.
               </p>

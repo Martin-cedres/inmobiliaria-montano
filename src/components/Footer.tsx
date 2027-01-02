@@ -325,6 +325,27 @@ export const Footer: React.FC<FooterProps> = () => {
             >
               Publicar & Vender mi Propiedad
             </Link>
+            <span className="text-purple-400/40 hidden sm:inline">•</span>
+            <Link prefetch={false}
+              href="/guia-vender-propiedad-san-jose-gastos-irpf-itp"
+              className="hover:text-[#E85D04] transition-colors font-medium"
+            >
+              Gastos al Vender (ITP / IRPF)
+            </Link>
+            <span className="text-purple-400/40 hidden sm:inline">•</span>
+            <Link prefetch={false}
+              href="/vender-propiedad-heredada-sucesion-san-jose"
+              className="hover:text-[#E85D04] transition-colors font-medium"
+            >
+              Vender Propiedad Heredada
+            </Link>
+            <span className="text-purple-400/40 hidden sm:inline">•</span>
+            <Link prefetch={false}
+              href="/vender-y-tasar-propiedad-libertad-ciudad-del-plata"
+              className="hover:text-[#E85D04] transition-colors font-medium"
+            >
+              Tasaciones Ruta 1 (Libertad / C. del Plata)
+            </Link>
           </div>
         </div>
 

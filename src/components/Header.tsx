@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { Menu, X, Building2, Phone, Home, Compass, Sparkles, Key, ChevronDown } from 'lucide-react';
+import { Menu, X, Building2, Phone, Home, Compass, Sparkles, Key, ChevronDown, Landmark, Calculator, FileText } from 'lucide-react';
 
 export const Header: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -112,28 +112,38 @@ export const Header: React.FC = () => {
           </Link>
 
           {/* Menú Central Limpio (Desktop / Laptops) */}
-          <nav className="hidden md:flex items-center space-x-6 lg:space-x-8 text-sm font-semibold text-slate-600">
+          <nav className="hidden md:flex items-center space-x-4 lg:space-x-6 text-sm font-semibold text-slate-600">
             <Link href="/#catalogo" prefetch={false}
               onClick={handleCatalogClick}
-              className="hover:text-[#5e1754] transition-colors relative py-1.5 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#5e1754] hover:after:w-full after:transition-all duration-300"
+              className="hover:text-[#5e1754] transition-colors relative py-1.5 whitespace-nowrap after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#5e1754] hover:after:w-full after:transition-all duration-300"
             >
               Propiedades
             </Link>
             <Link href="/casas-en-venta-san-jose-de-mayo" prefetch={false}
-              className="hover:text-[#5e1754] transition-colors relative py-1.5 font-bold after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#5e1754] hover:after:w-full after:transition-all duration-300"
+              className="hover:text-[#5e1754] transition-colors relative py-1.5 font-bold whitespace-nowrap after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#5e1754] hover:after:w-full after:transition-all duration-300"
             >
-              Casas en Venta
+              Casas
+            </Link>
+            <Link href="/alquileres-san-jose-de-mayo" prefetch={false}
+              className="hover:text-[#5e1754] transition-colors relative py-1.5 whitespace-nowrap after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#5e1754] hover:after:w-full after:transition-all duration-300"
+            >
+              Alquileres
+            </Link>
+            <Link href="/casas-aptas-para-banco-san-jose" prefetch={false}
+              className="hover:text-[#5e1754] transition-colors relative py-1.5 whitespace-nowrap after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#5e1754] hover:after:w-full after:transition-all duration-300"
+            >
+              Aptas Banco
             </Link>
             <Link href="/?view=map#catalogo" prefetch={false}
               onClick={handleMapClick}
               rel="nofollow"
-              className="hover:text-[#5e1754] transition-colors relative py-1.5 flex items-center gap-1.5 text-slate-700 font-bold after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#e85d04] hover:after:w-full after:transition-all duration-300"
+              className="hover:text-[#5e1754] transition-colors relative py-1.5 flex items-center gap-1 text-slate-700 font-bold whitespace-nowrap after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#e85d04] hover:after:w-full after:transition-all duration-300"
             >
               <Compass className="w-4 h-4 text-[#E85D04]" />
               <span>Mapa</span>
             </Link>
             <Link href="/#contacto" prefetch={false}
-              className="hover:text-[#5e1754] transition-colors relative py-1.5 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#5e1754] hover:after:w-full after:transition-all duration-300"
+              className="hover:text-[#5e1754] transition-colors relative py-1.5 whitespace-nowrap after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#5e1754] hover:after:w-full after:transition-all duration-300"
             >
               Contacto
             </Link>
@@ -228,6 +238,52 @@ export const Header: React.FC = () => {
                         </span>
                       </div>
                     </Link>
+
+                    <Link href="/tasaciones-san-jose-de-mayo" prefetch={false}
+                      onClick={() => setOwnerDropdownOpen(false)}
+                      className="flex items-center gap-3 p-2.5 sm:p-3 rounded-xl hover:bg-gradient-to-r hover:from-amber-50/80 hover:to-transparent active:bg-amber-100/60 transition-all duration-200 group touch-manipulation"
+                      role="menuitem"
+                    >
+                      <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-[#C2410C] flex items-center justify-center flex-shrink-0 group-hover:bg-[#C2410C] group-hover:text-white group-hover:border-[#C2410C] transition-all duration-200">
+                        <Calculator className="w-5 h-5" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center justify-between">
+                          <span className="block text-xs font-black text-slate-900 group-hover:text-[#C2410C] transition-colors">
+                            Tasaciones en 24-48 hs
+                          </span>
+                          <span className="text-[10px] font-black text-[#C2410C] opacity-0 group-hover:opacity-100 transition-opacity">
+                            →
+                          </span>
+                        </div>
+                        <span className="block text-[11px] text-slate-500 leading-snug truncate">
+                          Valor real de mercado sin costo al vender
+                        </span>
+                      </div>
+                    </Link>
+
+                    <Link href="/guia-vender-propiedad-san-jose-gastos-irpf-itp" prefetch={false}
+                      onClick={() => setOwnerDropdownOpen(false)}
+                      className="flex items-center gap-3 p-2.5 sm:p-3 rounded-xl hover:bg-gradient-to-r hover:from-purple-50/80 hover:to-transparent active:bg-purple-100/60 transition-all duration-200 group touch-manipulation"
+                      role="menuitem"
+                    >
+                      <div className="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 flex items-center justify-center flex-shrink-0 group-hover:bg-[#5E1754] group-hover:text-white group-hover:border-[#5E1754] transition-all duration-200">
+                        <FileText className="w-5 h-5" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center justify-between">
+                          <span className="block text-xs font-black text-slate-900 group-hover:text-[#5E1754] transition-colors">
+                            Gastos al Vender (ITP / IRPF)
+                          </span>
+                          <span className="text-[10px] font-black text-[#5E1754] opacity-0 group-hover:opacity-100 transition-opacity">
+                            →
+                          </span>
+                        </div>
+                        <span className="block text-[11px] text-slate-500 leading-snug truncate">
+                          Calculadora de neto y guía DGI
+                        </span>
+                      </div>
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -274,6 +330,30 @@ export const Header: React.FC = () => {
             >
               <Building2 className="w-5 h-5 text-[#5E1754] group-hover:text-[#E85D04] transition-colors" />
               <span>Casas en Venta en San José</span>
+            </Link>
+
+            <Link href="/alquileres-san-jose-de-mayo" prefetch={false}
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center space-x-3 p-3 rounded-xl hover:bg-purple-50 text-slate-800 font-bold text-sm group transition-colors"
+            >
+              <Key className="w-5 h-5 text-[#5E1754] group-hover:text-[#E85D04] transition-colors" />
+              <span>Alquileres en San José</span>
+            </Link>
+
+            <Link href="/casas-aptas-para-banco-san-jose" prefetch={false}
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center space-x-3 p-3 rounded-xl hover:bg-purple-50 text-slate-800 font-bold text-sm group transition-colors"
+            >
+              <Landmark className="w-5 h-5 text-[#5E1754] group-hover:text-[#E85D04] transition-colors" />
+              <span>Casas Aptas para Banco</span>
+            </Link>
+
+            <Link href="/tasaciones-san-jose-de-mayo" prefetch={false}
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center space-x-3 p-3 rounded-xl hover:bg-purple-50 text-slate-800 font-bold text-sm group transition-colors"
+            >
+              <Calculator className="w-5 h-5 text-[#5E1754] group-hover:text-[#E85D04] transition-colors" />
+              <span>Tasaciones en 24-48 hs</span>
             </Link>
 
             <Link href="/?view=map#catalogo" prefetch={false}

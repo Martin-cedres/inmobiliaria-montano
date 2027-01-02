@@ -60,7 +60,7 @@ export const GEO_GUIDES = [
     title: 'Guía de Tasaciones Inmobiliarias en San José',
     shortTitle: 'Guía de Tasaciones',
     summary:
-      'Metodología ACM, documentación necesaria y diferencias entre valor de tasación, precio de publicación y valor catastral.',
+      'Cómo se calcula el valor real comparando ventas de la zona (Análisis Comparativo de Mercado), documentación necesaria y diferencias con el valor catastral.',
   },
   {
     slug: 'guia-compra-propiedad-credito-bancario-uruguay',
@@ -93,6 +93,14 @@ export const GEO_GUIDES = [
     shortTitle: 'Guía de Terrenos y Chacras',
     summary:
       'Servicios esenciales, Índice CONEAT, aguadas, documentación catastral y costos al comprar tierra en Uruguay.',
+  },
+  {
+    slug: 'guia-vender-propiedad-san-jose-gastos-irpf-itp',
+    path: '/guia-vender-propiedad-san-jose-gastos-irpf-itp',
+    title: 'Guía de Gastos al Vender una Propiedad: ITP, IRPF y Calculadora',
+    shortTitle: 'Guía de Gastos al Vender',
+    summary:
+      'Calculadora interactiva de ITP (2% catastral), IRPF (1,8% ficto vs 12% real), exoneración por vivienda permanente y dueño directo vs inmobiliaria.',
   },
 ] as const;
 
@@ -256,7 +264,7 @@ export function buildMarketReferenceRows(properties: Property[]): MarketReferenc
     },
     {
       id: 'tasaciones',
-      label: 'Tasaciones Profesionales (ACM)',
+      label: 'Tasaciones Profesionales de Mercado',
       reference: `Entrega en ${SITE_COMMERCIAL_DATA.appraisalTurnaround}`,
       detail: 'Sin costo para propietarios que comercializan con la firma. Atención directa de Daniel Montaño.',
       href: '/tasaciones-san-jose-de-mayo',

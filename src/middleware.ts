@@ -18,6 +18,9 @@ const MARKDOWN_ROUTER_PATHS = new Set([
   '/guia-alquilar-san-jose-garantias-requisitos',
   '/guia-barrios-zonas-san-jose',
   '/guia-comprar-terrenos-chacras-san-jose',
+  '/guia-vender-propiedad-san-jose-gastos-irpf-itp',
+  '/vender-propiedad-heredada-sucesion-san-jose',
+  '/vender-y-tasar-propiedad-libertad-ciudad-del-plata',
 ]);
 
 export async function middleware(request: NextRequest) {
@@ -82,7 +85,8 @@ export async function middleware(request: NextRequest) {
         '/locales-comerciales', '/proyectos-y-viviendas', '/vender-propiedad',
         '/tasaciones', '/inmobiliaria-san-jose', '/inversiones-inmobiliarias',
         '/casas-aptas', '/guia-compra', '/guia-tasacion', '/guia-alquilar',
-        '/guia-barrios', '/guia-comprar', '/estadisticas', '/admin', '/api',
+        '/guia-barrios', '/guia-comprar', '/guia-vender', '/vender-y-tasar',
+        '/estadisticas', '/admin', '/api',
         '/.well-known', '/llms', '/sitemap.xml', '/robots.txt', '/openapi.json',
         '/auth.md', '/google-catalog.xml', '/gracias', '/about',
       ];

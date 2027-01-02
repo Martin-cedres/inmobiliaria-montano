@@ -7,7 +7,7 @@ export const revalidate = 86400; // 24 horas
 // Fecha base editorial estable para páginas institucionales (no inventa new Date())
 const STABLE_EDITORIAL_DATE = new Date('2026-08-20T00:00:00.000Z');
 // Fecha de actualización para landings institucionales y captación de propietarios
-const RECENT_EDITORIAL_DATE = new Date('2026-10-25T00:00:00.000Z');
+const RECENT_EDITORIAL_DATE = new Date('2027-01-01T00:00:00.000Z');
 
 // Slugs con redirección permanente en next.config.ts (evita emitir URLs redirigidas en sitemap.xml)
 const REDIRECTED_PROPERTY_SLUGS = new Set<string>([
@@ -177,6 +177,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/guia-comprar-terrenos-chacras-san-jose`,
+      lastModified: RECENT_EDITORIAL_DATE,
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/guia-vender-propiedad-san-jose-gastos-irpf-itp`,
+      lastModified: RECENT_EDITORIAL_DATE,
+      changeFrequency: 'monthly',
+      priority: 0.90,
+    },
+    {
+      url: `${baseUrl}/vender-propiedad-heredada-sucesion-san-jose`,
+      lastModified: RECENT_EDITORIAL_DATE,
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/vender-y-tasar-propiedad-libertad-ciudad-del-plata`,
       lastModified: RECENT_EDITORIAL_DATE,
       changeFrequency: 'monthly',
       priority: 0.85,

@@ -78,7 +78,7 @@ const ROUTE_CONFIGS: Record<string, RouteConfig> = {
   },
   '/vender-propiedad-san-jose': {
     title: 'Vender mi Propiedad en San José',
-    answerFirst: `Publicá tu casa, apartamento, terreno, chacra o local con ${SITE_NAP.brandName}. Tasación ACM en ${SITE_COMMERCIAL_DATA.appraisalTurnaround}, difusión digital, compradores activos en espera y ${SITE_COMMERCIAL_DATA.notarialNote.toLowerCase()}.`,
+    answerFirst: `Publicá tu casa, apartamento, terreno, chacra o local con ${SITE_NAP.brandName}. Tasación real de mercado (comparando ventas reales de la zona) en ${SITE_COMMERCIAL_DATA.appraisalTurnaround}, difusión digital, compradores activos en espera y ${SITE_COMMERCIAL_DATA.notarialNote.toLowerCase()}.`,
   },
   '/alquilar-mi-propiedad-san-jose': {
     title: 'Alquilar y Administrar mi Propiedad en San José',
@@ -168,6 +168,47 @@ const ROUTE_CONFIGS: Record<string, RouteConfig> = {
       '| Solar urbano | OSE, UTE, saneamiento, alineación y retiro | San José de Mayo, Libertad |',
       '| Fracción suburbana | Caminería, agua, luz y zonificación | Arroyo Mallada, bypass Rutas 3 y 11 |',
       '| Chacra / Campo | Índice CONEAT, aguadas, alambrados y acceso pesado | Rutas 1, 3, 11 y 45 |',
+      '',
+    ].join('\n'),
+  },
+  '/guia-vender-propiedad-san-jose-gastos-irpf-itp': {
+    title: 'Gastos al Vender una Casa en Uruguay y San José: ITP, IRPF y Calculadora',
+    answerFirst:
+      'Al vender una propiedad en Uruguay, el vendedor afronta ITP (2% sobre valor catastral), IRPF por incrementos patrimoniales (1,8% ficto si la compra fue anterior al 1/7/2007 o 12% sobre la ganancia neta real si fue posterior) y honorarios inmobiliarios habituales (3% + IVA, únicamente al escriturar). El cálculo exacto debe confirmarlo el escribano actuante.',
+    extraTable: [
+      '| Concepto | Alícuota / Base | Nota |',
+      '| :--- | :--- | :--- |',
+      '| ITP vendedor | 2% s/ valor catastral | Retenido por escribano al escriturar |',
+      '| IRPF ficto (pre 1/7/2007) | 1,8% efectivo (12% × 15%) | Sobre mayor entre precio y catastro |',
+      '| IRPF real (desde 1/7/2007) | 12% s/ ganancia neta | Precio menos costo UI, ITP y mejoras BPS |',
+      '| Honorarios inmobiliarios | 3% + IVA (3,66%) | Solo al concretar y escriturar |',
+      '',
+    ].join('\n'),
+  },
+  '/vender-propiedad-heredada-sucesion-san-jose': {
+    title: 'Vender una Propiedad Heredada o en Sucesión en San José',
+    answerFirst: `Inmobiliaria Montaño acompaña a familias y herederos en San José con tasación real e imparcial (Análisis Comparativo de Mercado: comparando ventas reales de la zona) en ${SITE_COMMERCIAL_DATA.appraisalTurnaround} y coordinación notarial flexible (${SITE_COMMERCIAL_DATA.notarialNote.toLowerCase()}). En Uruguay, el IRPF de un inmueble heredado se calcula según la fecha y valor en que lo compró originalmente el causante.`,
+    extraTable: [
+      '| Situación | ¿Se puede publicar? | Cómo avanzar |',
+      '| :--- | :--- | :--- |',
+      '| Sucesión finalizada | Sí, inmediata | Contado o crédito bancario según planos/BPS |',
+      '| Sucesión en trámite | Sí, con plazo | Reserva condicionada o tracto abreviado |',
+      '| Varios herederos | Primero tasación | Informe comparativo de ventas reales para acordar precio |',
+      '',
+    ].join('\n'),
+  },
+  '/vender-y-tasar-propiedad-libertad-ciudad-del-plata': {
+    title: 'Vender o Tasar tu Propiedad en Libertad, Ciudad del Plata y Kiyú (Ruta 1)',
+    answerFirst: `Atendemos captaciones y tasaciones reales de mercado (comparando ventas reales de la zona) en ${SITE_COMMERCIAL_DATA.appraisalTurnaround} sin costo inicial al vender en todo el corredor Ruta 1 de San José: Libertad, Ciudad del Plata, Kiyú, Rafael Perazza, Puntas de Valdez y Ecilda Paullier.`,
+    extraTable: [
+      '| Localidad | CP | Tipologías demandadas |',
+      '| :--- | :--- | :--- |',
+      '| Libertad | 80100 | Casas 2–3 dormitorios, solares urbanos, galpones |',
+      '| Ciudad del Plata | 80500 | Vivienda permanente, locales sobre Ruta 1 |',
+      '| Kiyú | 80102 | Casas de descanso/permanentes, terrenos |',
+      '| Rafael Perazza | 80101 | Casas con terreno amplio, chacras cercanas |',
+      '| Puntas de Valdez | 80104 | Chacras, fracciones rurales y viviendas |',
+      '| Ecilda Paullier | 80200 | Casas, terrenos y fracciones agropecuarias |',
       '',
     ].join('\n'),
   },

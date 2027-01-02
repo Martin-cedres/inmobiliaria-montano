@@ -33,9 +33,9 @@ const PAGE_URL = `${BASE_URL}/casas-en-venta-san-jose-de-mayo`;
 export const revalidate = 86400; // 24 horas ISR
 
 export const metadata: Metadata = {
-  title: 'Casas en Venta en San José de Mayo',
+  title: 'Casas en Venta en San José de Mayo | Aptas Banco y Títulos al Día',
   description:
-    'Casas en venta en San José de Mayo: Centro, Molino, Arriaga y Parque Rodó. Títulos al día y opciones aptas para banco con Daniel Montaño.',
+    'Casas en venta en San José de Mayo: Centro, Molino, Arriaga y Parque Rodó. Cartera verificada con opciones aptas para BHU y bancos privados, ★ 5.0 en Google.',
   keywords: [
     'casas en venta en san jose de mayo',
     'casas en venta san jose de mayo',

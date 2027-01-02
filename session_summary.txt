@@ -1698,3 +1698,29 @@
   - `/llms.txt` y `/llms-full.txt`: `HTTP 200`, `X-Robots-Tag: noindex, follow`, `hasOldIg=false`, `hasOldFb=false`, `hasGoodFb=true`.
   - `/sitemap.xml`: `HTTP 200`, `45/45` URLs únicas, `0` slugs redirigidos filtrados, `0` guías nuevas faltantes.
   - **IndexNow:** `node scripts/ping-indexnow.js` → **`HTTP 200`** (`45` URLs aceptadas).
+
+=== Sesión 2027-01-01 (Parte 3) — Fase A + Fase B (Captación de Vendedores y CRO Compradores, Local) ===
+- **Sin `git push` ni deploy a Vercel** (se mantiene la directiva explícita de `AGENTS.md`).
+- **Nuevos componentes interactivos reutilizables:**
+  - `src/components/calculators/SellerCostCalculator.tsx`: calculadora de gastos y neto al vender (ITP 2% s/ valor catastral, IRPF 1,8% ficto pre-1/7/2007 vs 12% real post-1/7/2007 vs exonerado/sin ganancia, honorarios 3% + IVA), nota de exoneración por vivienda permanente (Art. 27 lit. L, T.O. 2023), cartel aclaratorio visible con enlaces oficiales verificados (`HTTP 200`: DGI `gub.uy/direccion-general-impositiva/` y Dirección Nacional de Catastro) y CTA WhatsApp prellenado.
+  - `src/components/calculators/MortgageSimulator.tsx`: simulador orientativo de cuota hipotecaria en fichas aptas para banco (entrega 15%–40%, plazo 15–25 años, TEA editable 3,75%–7,0% en UI, ahorro inicial estimado 8%–10% de gastos, precisión de que BROU no da hipotecario directo sino convenio de bonificación con BHU, cartel aclaratorio visible y CTA WhatsApp prellenado).
+  - `src/components/BuyerSearchCapture.tsx`: bloque de captura de búsqueda personalizada ("Avisame por WhatsApp antes de publicar") reutilizable en catálogo, estado vacío y fichas.
+- **3 nuevas landings de captación de propietarios vendedores (GEO Answer-First, 2 tablas HTML, `<FaqAccordion>`, JSON-LD `@graph`, `DepartmentInterlinking`):**
+  - `src/app/guia-vender-propiedad-san-jose-gastos-irpf-itp/page.tsx`
+  - `src/app/vender-propiedad-heredada-sucesion-san-jose/page.tsx`
+  - `src/app/vender-y-tasar-propiedad-libertad-ciudad-del-plata/page.tsx`
+- **Upgrades CRO y CTR en páginas existentes (sin mostrar cantidad de reseñas en UI):**
+  - `src/app/vender-propiedad-san-jose/page.tsx`: meta title/description optimizados (`★ 5.0 en Google`, sin conteo), `<SellerCostCalculator />` embebida y enlaces a las 3 nuevas landings.
+  - `src/app/tasaciones-san-jose-de-mayo/page.tsx`: meta title/description optimizados (`24-48 hs`, `★ 5.0 en Google`, sin conteo) y enlaces a las 3 nuevas landings.
+  - `src/app/casas-en-venta-san-jose-de-mayo/page.tsx`: meta title/description optimizados (aptas BHU y bancos privados, `★ 5.0 en Google`, sin conteo).
+  - `src/app/propiedad/[slug]/page.tsx`: `<MortgageSimulator />` en ventas USD aptas banco con precio visible, badge `★ 5.0 en Google` (sin cantidad de reseñas), micro-CTAs ("Agendar visita presencial" / "Consultar compra con banco"), bloque "Propiedades similares disponibles en San José" (3 fichas) y `<BuyerSearchCapture />`.
+  - `src/components/CatalogSection.tsx`: barra compacta de filtros rápidos (Todas/Venta/Alquiler, toggle Apta para Banco, dormitorios mínimos, orden por precio), estado vacío con `<BuyerSearchCapture />` y captura debajo del catálogo. Corregido además error preexistente ESLint `react-hooks/set-state-in-effect` reseteando `visibleCount` en los handlers.
+  - `src/components/Header.tsx`: enlaces desktop a Alquileres y Aptas Banco; dropdown Soy Propietario ampliado con Tasaciones 24-48 hs y Gastos al Vender (ITP/IRPF); drawer móvil actualizado.
+- **Integración SEO/GEO/Markdown e interlinking:**
+  - Actualizados `src/lib/constants/site-data.ts`, `src/app/sitemap.ts`, `src/middleware.ts`, `src/app/api/agent/markdown-router/route.ts`, `src/app/llms.txt/route.ts`, `src/app/llms-full.txt/route.ts`, `src/components/seo/DepartmentInterlinking.tsx` y `src/components/Footer.tsx`.
+- **Verificación local:**
+  - `npx tsc --noEmit` → exit `0`.
+  - `npx eslint` sobre los archivos creados/editados → `0` errores (`LINT_EXIT=0` tras fix en `CatalogSection.tsx`).
+  - `npm run build` → exit `0` (`103/103` páginas estáticas/ISR).
+  - Pruebas HTTP/Markdown locales en puerto `3015` (servidor apagado al finalizar) → `VERIFY_EXIT=0`: las 3 nuevas landings respondieron `200` en HTML (`2` tablas, `5` `<details>`, `2` bloques `ld+json`) y en `Accept: text/markdown`; presentes en `/sitemap.xml`, `/llms.txt` y `/llms-full.txt`; `MortgageSimulator`, propiedades similares y disclaimers presentes en ficha real apta banco (`/propiedad/venta-casa-plaza-arriaga-san-jose-mon234`); `0` ocurrencias visibles de `15 reseñas` / `15 opiniones`.
+- **Clarificación de sigla `ACM` (lenguaje claro para propietarios):** reemplazadas las apariciones sueltas de `ACM` por "tasación real de mercado" / "informe comparativo de ventas reales de tu zona" en `Header.tsx`, `SellerCostCalculator.tsx`, `vender-propiedad-san-jose`, `tasaciones-san-jose-de-mayo`, las 3 nuevas landings de vendedores, `site-data.ts`, `DepartmentInterlinking.tsx`, `markdown-router/route.ts` y `llms-full.txt/route.ts`. Recompilado localmente (`TSC_EXIT=0`, `BUILD_EXIT=0`, `103/103`).
